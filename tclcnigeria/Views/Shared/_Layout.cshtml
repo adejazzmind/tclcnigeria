@@ -513,6 +513,103 @@
             });
         })();
     </script>
+    <!-- TCLC PROGRAMME REMINDER POPUP -->
+    <style>
+        .tclc-rem-overlay { position: fixed; inset: 0; background: rgba(7,13,46,.72); display: flex; align-items: center; justify-content: center; z-index: 100000; padding: 20px; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; }
+        .tclc-rem-overlay.show { opacity: 1; visibility: visible; }
+        .tclc-rem-card { position: relative; width: 100%; max-width: 380px; border-radius: 24px; padding: 30px 24px 22px; text-align: center; color: #fff; background: linear-gradient(160deg, #101a5c 0%, #070D2E 60%, #04071c 100%); border: 1px solid rgba(212,175,55,.5); box-shadow: 0 24px 70px rgba(0,0,0,.55); transform: translateY(24px) scale(.97); transition: transform .4s ease; }
+        .tclc-rem-overlay.show .tclc-rem-card { transform: none; }
+        .tclc-rem-close { position: absolute; top: 10px; right: 12px; background: rgba(255,255,255,.12); color: #fff; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; line-height: 1; cursor: pointer; }
+        .tclc-rem-icon { width: 66px; height: 66px; margin: 0 auto 12px; border-radius: 50%; background: linear-gradient(135deg, #f4d56a, #c9a227); display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 8px 24px rgba(212,175,55,.4); }
+        .tclc-rem-church { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.65); margin-bottom: 6px; }
+        .tclc-rem-tag { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #070D2E; background: #f4d56a; border-radius: 999px; padding: 4px 14px; margin-bottom: 10px; }
+        .tclc-rem-title { font-size: 1.5rem; font-weight: 800; margin: 4px 0 14px; color: #fff; }
+        .tclc-rem-line { background: rgba(255,255,255,.1); border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-weight: 600; }
+        .tclc-rem-note { font-size: .92rem; color: rgba(255,255,255,.8); margin: 14px 0 18px; }
+        .tclc-rem-btn { display: block; width: 100%; padding: 13px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; background: linear-gradient(135deg, #f4d56a, #c9a227); color: #070D2E; border: none; cursor: pointer; }
+        .tclc-rem-later { display: block; width: 100%; margin-top: 8px; background: none; border: none; color: rgba(255,255,255,.7); font-size: .88rem; padding: 8px; cursor: pointer; }
+    </style>
+    <div id="tclcReminderPopup" class="tclc-rem-overlay" role="dialog" aria-label="Programme reminder">
+        <div class="tclc-rem-card">
+            <button type="button" id="tclcRemClose" class="tclc-rem-close" aria-label="Close">&times;</button>
+            <div class="tclc-rem-icon">&#128276;</div>
+            <div class="tclc-rem-church">The City of the Lords&rsquo; Church</div>
+            <div id="tclcRemTag" class="tclc-rem-tag"></div>
+            <div id="tclcRemTitle" class="tclc-rem-title"></div>
+            <div id="tclcRemLines"></div>
+            <div id="tclcRemNote" class="tclc-rem-note"></div>
+            <a class="tclc-rem-btn" href="/Events">See details</a>
+            <button type="button" id="tclcRemLater" class="tclc-rem-later">Maybe later</button>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var R = {
+                "midweek-eve": { tag: "Tomorrow, Wednesday", title: "Faith Clinic &amp; Bible Study", lines: ["Faith Clinic &middot; 10:00 AM", "Bible Study &middot; 6:00 PM"], note: "A gentle reminder. We look forward to seeing you!" },
+                "midweek-day": { tag: "Today, Wednesday", title: "Faith Clinic &amp; Bible Study", lines: ["Faith Clinic &middot; 10:00 AM", "Bible Study &middot; 6:00 PM"], note: "Join us today. God has something for you." },
+                "bible-day": { tag: "Tonight", title: "Bible Study", lines: ["Bible Study &middot; 6:00 PM"], note: "Come with your Bible and an open heart." },
+                "sunday-eve": { tag: "Tomorrow, Sunday", title: "Sunday Services", lines: ["First Service &middot; 7:30 AM", "Second Service &middot; 10:00 AM"], note: "Come and worship with us. Invite someone too!" },
+                "sunday-day": { tag: "Today, Sunday", title: "Sunday Services", lines: ["First Service &middot; 7:30 AM", "Second Service &middot; 10:00 AM"], note: "It is the Lord&rsquo;s Day. Come and worship with us." },
+                "lords-eve": { tag: "Tomorrow Night", title: "The Lords&rsquo; Night", lines: ["First Friday &middot; 11:00 PM"], note: "Prepare your heart for a night in His presence." },
+                "lords-day": { tag: "Tonight", title: "The Lords&rsquo; Night", lines: ["First Friday &middot; 11:00 PM"], note: "Do not miss it. Come and be blessed!" }
+            };
+
+            function lagosNow() {
+                try { return new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Lagos" })); }
+                catch (e) { return new Date(); }
+            }
+
+            function pick(n) {
+                var d = n.getDay(), h = n.getHours();
+                var t = new Date(n); t.setDate(t.getDate() + 1);
+                if (d === 2 && h >= 12) return "midweek-eve";
+                if (d === 3 && h < 10) return "midweek-day";
+                if (d === 3 && h >= 10 && h < 18) return "bible-day";
+                if (d === 6 && h >= 12) return "sunday-eve";
+                if (d === 0 && h < 10) return "sunday-day";
+                if (d === 4 && h >= 12 && t.getDay() === 5 && t.getDate() <= 7) return "lords-eve";
+                if (d === 5 && h >= 8 && h < 23 && n.getDate() <= 7) return "lords-day";
+                return null;
+            }
+
+            var params = null;
+            try { params = new URLSearchParams(window.location.search); } catch (e) { }
+            var forced = params ? params.get("reminder") : null;
+            var isPreview = !!(forced && R[forced]);
+            var now = lagosNow();
+            var key = isPreview ? forced : pick(now);
+            if (!key) return;
+
+            var dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+            var seenKey = "tclcReminderSeen:" + key + ":" + dayKey;
+            if (!isPreview) {
+                try { if (localStorage.getItem(seenKey)) return; } catch (e) { }
+            }
+
+            var el = document.getElementById("tclcReminderPopup");
+            if (!el) return;
+            var r = R[key];
+            var lines = "";
+            for (var i = 0; i < r.lines.length; i++) { lines += '<div class="tclc-rem-line">' + r.lines[i] + '</div>'; }
+            document.getElementById("tclcRemTag").innerHTML = r.tag;
+            document.getElementById("tclcRemTitle").innerHTML = r.title;
+            document.getElementById("tclcRemLines").innerHTML = lines;
+            document.getElementById("tclcRemNote").innerHTML = r.note;
+
+            function closeIt() { el.classList.remove("show"); }
+            document.getElementById("tclcRemClose").addEventListener("click", closeIt);
+            document.getElementById("tclcRemLater").addEventListener("click", closeIt);
+            el.addEventListener("click", function (ev) { if (ev.target === el) closeIt(); });
+            document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeIt(); });
+
+            setTimeout(function () {
+                var cp = document.getElementById("tclcConventionPopup");
+                if (cp && cp.classList.contains("show")) return;
+                el.classList.add("show");
+                try { localStorage.setItem(seenKey, "1"); } catch (e) { }
+            }, 1200);
+        })();
+    </script>
 </body>
 </html>
 
