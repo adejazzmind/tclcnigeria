@@ -513,57 +513,88 @@
             });
         })();
     </script>
-    <!-- TCLC PROGRAMME REMINDER POPUP -->
+        <!-- TCLC PROGRAMME REMINDER POPUP -->
     <style>
-        .tclc-rem-overlay { position: fixed; inset: 0; background: rgba(7,13,46,.72); display: flex; align-items: center; justify-content: center; z-index: 100000; padding: 20px; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; }
+        .tclc-rem-overlay { position: fixed; inset: 0; background: rgba(5,8,30,.78); display: flex; align-items: center; justify-content: center; z-index: 100000; padding: 16px; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s ease; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
         .tclc-rem-overlay.show { opacity: 1; visibility: visible; }
-        .tclc-rem-card { position: relative; width: 100%; max-width: 380px; border-radius: 24px; padding: 30px 24px 22px; text-align: center; color: #fff; background: linear-gradient(160deg, #101a5c 0%, #070D2E 60%, #04071c 100%); border: 1px solid rgba(212,175,55,.5); box-shadow: 0 24px 70px rgba(0,0,0,.55); transform: translateY(24px) scale(.97); transition: transform .4s ease; }
+        .tclc-rem-card { position: relative; width: 100%; max-width: 400px; max-height: 92vh; overflow-y: auto; border-radius: 28px; color: #fff; text-align: center; background: radial-gradient(120% 70% at 50% 0%, #1d2d96 0%, #0a1245 48%, #050a24 100%); border: 1px solid rgba(244,213,106,.5); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(212,175,55,.2); transform: translateY(30px) scale(.96); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
         .tclc-rem-overlay.show .tclc-rem-card { transform: none; }
-        .tclc-rem-close { position: absolute; top: 10px; right: 12px; background: rgba(255,255,255,.12); color: #fff; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; line-height: 1; cursor: pointer; }
-        .tclc-rem-icon { width: 66px; height: 66px; margin: 0 auto 12px; border-radius: 50%; background: linear-gradient(135deg, #f4d56a, #c9a227); display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 8px 24px rgba(212,175,55,.4); }
-        .tclc-rem-church { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.65); margin-bottom: 6px; }
-        .tclc-rem-tag { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #070D2E; background: #f4d56a; border-radius: 999px; padding: 4px 14px; margin-bottom: 10px; }
-        .tclc-rem-title { font-size: 1.5rem; font-weight: 800; margin: 4px 0 14px; color: #fff; }
-        .tclc-rem-line { background: rgba(255,255,255,.1); border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-weight: 600; }
-        .tclc-rem-note { font-size: .92rem; color: rgba(255,255,255,.8); margin: 14px 0 18px; }
-        .tclc-rem-btn { display: block; width: 100%; padding: 13px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; background: linear-gradient(135deg, #f4d56a, #c9a227); color: #070D2E; border: none; cursor: pointer; }
-        .tclc-rem-live { background: rgba(244,213,106,.12); border: 1px dashed rgba(244,213,106,.55); border-radius: 12px; padding: 10px 12px; margin: 0 0 14px; font-size: .85rem; color: #f4d56a; }
-        .tclc-rem-btn-outline { background: none; border: 2px solid #f4d56a; color: #f4d56a; margin-top: 8px; }
+        .tclc-rem-card.tclc-carol { background: radial-gradient(120% 70% at 50% 0%, #c4142f 0%, #6f0b1f 45%, #12382a 100%); border-color: rgba(244,213,106,.7); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 70px rgba(196,20,47,.35); }
+        .tclc-rem-fx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .tclc-rem-body { position: relative; z-index: 1; padding: 28px 22px 18px; }
+        .tclc-rem-close { position: absolute; top: 12px; right: 14px; z-index: 3; background: rgba(255,255,255,.14); color: #fff; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; line-height: 1; cursor: pointer; }
+        .tclc-rem-logo { width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 50%; background: #fff; border: 3px solid #f4d56a; box-shadow: 0 0 28px rgba(244,213,106,.55); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .tclc-rem-logo img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+        .tclc-rem-church { font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.72); margin-bottom: 12px; }
+        .tclc-rem-tag { display: inline-block; font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #1a1a1a; background: linear-gradient(135deg, #f7e08a, #d4af37); border-radius: 999px; padding: 5px 16px; margin-bottom: 10px; }
+        .tclc-rem-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.75rem; font-weight: 700; line-height: 1.15; margin: 6px 0 4px; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+        .tclc-rem-sub { color: #f4d56a; font-weight: 600; margin-bottom: 10px; }
+        .tclc-rem-line { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.13); border-radius: 14px; padding: 10px 12px; margin: 8px 0; font-weight: 600; }
+        .tclc-rem-cd { display: inline-block; margin: 10px 0 2px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(244,213,106,.65); color: #f4d56a; font-weight: 700; font-size: .85rem; background: rgba(0,0,0,.2); }
+        .tclc-rem-note { font-size: .92rem; color: rgba(255,255,255,.85); margin: 12px 0 14px; }
+        .tclc-rem-live { background: rgba(244,213,106,.12); border: 1px dashed rgba(244,213,106,.55); border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-size: .84rem; color: #f4d56a; }
+        .tclc-rem-carolline { background: rgba(196,20,47,.28); border: 1px solid rgba(244,213,106,.4); border-radius: 12px; padding: 9px 12px; margin: 0 0 12px; font-size: .84rem; color: #fff; }
+        .tclc-rem-btn { display: block; width: 100%; padding: 13px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; background: linear-gradient(135deg, #f7e08a, #c9a227); color: #070D2E; border: none; cursor: pointer; margin-top: 8px; }
+        .tclc-rem-btn-outline { background: none; border: 2px solid #f4d56a; color: #f4d56a; }
+        .tclc-rem-row { display: flex; gap: 8px; margin-top: 10px; }
+        .tclc-rem-mini { flex: 1; font-size: .78rem; font-weight: 600; color: #fff; text-decoration: none; padding: 10px 6px; border-radius: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
         .tclc-rem-later { display: block; width: 100%; margin-top: 8px; background: none; border: none; color: rgba(255,255,255,.7); font-size: .88rem; padding: 8px; cursor: pointer; }
     </style>
-    <div id="tclcReminderPopup" class="tclc-rem-overlay" role="dialog" aria-label="Programme reminder">
-        <div class="tclc-rem-card">
+    <div id="tclcReminderPopup" class="tclc-rem-overlay" role="dialog" aria-label="Reminder">
+        <div id="tclcRemCard" class="tclc-rem-card">
+            <canvas id="tclcRemFx" class="tclc-rem-fx"></canvas>
             <button type="button" id="tclcRemClose" class="tclc-rem-close" aria-label="Close">&times;</button>
-            <div class="tclc-rem-icon">&#128276;</div>
-            <div class="tclc-rem-church">The City of the Lords&rsquo; Church</div>
-            <div id="tclcRemTag" class="tclc-rem-tag"></div>
-            <div id="tclcRemTitle" class="tclc-rem-title"></div>
-            <div id="tclcRemLines"></div>
-            <div id="tclcRemNote" class="tclc-rem-note"></div>
-            <div class="tclc-rem-live">&#128250; Can&rsquo;t be there in person? Join us live online. All our services are streamed.</div>
-            <a class="tclc-rem-btn" href="/Events">See details</a>
-            <a class="tclc-rem-btn tclc-rem-btn-outline" href="https://www.youtube.com/@@tclcnigeria/live" target="_blank" rel="noopener">Watch live online</a>
-            <button type="button" id="tclcRemLater" class="tclc-rem-later">Maybe later</button>
+            <div class="tclc-rem-body">
+                <div class="tclc-rem-logo"><img src="/images/tclc-logo.png" alt="TCLC" /></div>
+                <div class="tclc-rem-church">The City of the Lords&rsquo; Church</div>
+                <div id="tclcRemTag" class="tclc-rem-tag"></div>
+                <div id="tclcRemTitle" class="tclc-rem-title"></div>
+                <div id="tclcRemSub" class="tclc-rem-sub"></div>
+                <div id="tclcRemLines"></div>
+                <div id="tclcRemCd" class="tclc-rem-cd"></div>
+                <div id="tclcRemNote" class="tclc-rem-note"></div>
+                <div id="tclcRemLive" class="tclc-rem-live">&#128250; Can&rsquo;t be there in person? Join us live online. All our services are streamed.</div>
+                <div id="tclcRemCarolLine" class="tclc-rem-carolline"></div>
+                <a class="tclc-rem-btn" href="/Events">See details</a>
+                <a id="tclcRemWatch" class="tclc-rem-btn tclc-rem-btn-outline" href="https://www.youtube.com/@@tclcnigeria/live" target="_blank" rel="noopener">Watch live online</a>
+                <div class="tclc-rem-row">
+                    <a id="tclcRemCal" class="tclc-rem-mini" href="#" target="_blank" rel="noopener">&#128197; Add to calendar</a>
+                    <a id="tclcRemShare" class="tclc-rem-mini" href="#" target="_blank" rel="noopener">&#128172; Share on WhatsApp</a>
+                </div>
+                <button type="button" id="tclcRemLater" class="tclc-rem-later">Maybe later</button>
+            </div>
         </div>
     </div>
     <script>
         (function () {
-            var R = {
-                "midweek-eve": { tag: "Tomorrow, Wednesday", title: "Faith Clinic &amp; Bible Study", lines: ["Faith Clinic &middot; 10:00 AM", "Bible Study &middot; 6:00 PM"], note: "A gentle reminder. We look forward to seeing you!" },
-                "midweek-day": { tag: "Today, Wednesday", title: "Faith Clinic &amp; Bible Study", lines: ["Faith Clinic &middot; 10:00 AM", "Bible Study &middot; 6:00 PM"], note: "Join us today. God has something for you." },
-                "bible-day": { tag: "Tonight", title: "Bible Study", lines: ["Bible Study &middot; 6:00 PM"], note: "Come with your Bible and an open heart." },
-                "sunday-eve": { tag: "Tomorrow, Sunday", title: "Sunday Services", lines: ["First Service &middot; 7:30 AM", "Second Service &middot; 10:00 AM"], note: "Come and worship with us. Invite someone too!" },
-                "sunday-day": { tag: "Today, Sunday", title: "Sunday Services", lines: ["First Service &middot; 7:30 AM", "Second Service &middot; 10:00 AM"], note: "It is the Lord&rsquo;s Day. Come and worship with us." },
-                "lords-eve": { tag: "Tomorrow Night", title: "The Lords&rsquo; Night", lines: ["First Friday &middot; 11:00 PM"], note: "Prepare your heart for a night in His presence." },
-                "lords-day": { tag: "Tonight", title: "The Lords&rsquo; Night", lines: ["First Friday &middot; 11:00 PM"], note: "Do not miss it. Come and be blessed!" }
-            };
+            var CAROL_Y = 2026, CAROL_M = 11, CAROL_D = 20;
+            var CAROL_HOUR = -1, CAROL_MIN = 0;
+            var CAROL_TIME_TEXT = "";
+            var CAROL_VENUE = "";
+            var SITE = "https://tclcnigeria.com";
 
+            function pad(n) { return (n < 10 ? "0" : "") + n; }
+            function g(id) { return document.getElementById(id); }
             function lagosNow() {
                 try { return new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Lagos" })); }
                 catch (e) { return new Date(); }
             }
+            var now = lagosNow();
+            var carolOn = now >= new Date(2026, 11, 4, 0, 0, 0) && now <= new Date(CAROL_Y, CAROL_M, CAROL_D, 23, 59, 59);
 
-            function pick(n) {
+            var P = {
+                "midweek-eve": { tag: "Tomorrow, Wednesday", title: "Faith Clinic &amp; Bible Study", lines: ["Faith Clinic &middot; 10:00 AM", "Bible Study &middot; 6:00 PM"], note: "A gentle reminder. We look forward to seeing you!", cdl: "Faith Clinic starts in", off: 1, h: 10, m: 0, dur: 90, recur: "RRULE:FREQ=WEEKLY", ctitle: "Faith Clinic - TCLC Nigeria", cdet: "Faith Clinic 10:00 AM and Bible Study 6:00 PM every Wednesday.", share: "Join us at TCLC this Wednesday: Faith Clinic 10:00 AM and Bible Study 6:00 PM. " },
+                "midweek-day": { tag: "Today, Wednesday", title: "Faith Clinic &amp; Bible Study", lines: ["Faith Clinic &middot; 10:00 AM", "Bible Study &middot; 6:00 PM"], note: "Join us today. God has something for you.", cdl: "Faith Clinic starts in", off: 0, h: 10, m: 0, dur: 90, recur: "RRULE:FREQ=WEEKLY", ctitle: "Faith Clinic - TCLC Nigeria", cdet: "Faith Clinic 10:00 AM and Bible Study 6:00 PM every Wednesday.", share: "Join us at TCLC today: Faith Clinic 10:00 AM and Bible Study 6:00 PM. " },
+                "bible-day": { tag: "Tonight", title: "Bible Study", lines: ["Bible Study &middot; 6:00 PM"], note: "Come with your Bible and an open heart.", cdl: "Bible Study starts in", off: 0, h: 18, m: 0, dur: 90, recur: "RRULE:FREQ=WEEKLY", ctitle: "Bible Study - TCLC Nigeria", cdet: "Bible Study 6:00 PM every Wednesday.", share: "Join us tonight at TCLC for Bible Study, 6:00 PM. " },
+                "sunday-eve": { tag: "Tomorrow, Sunday", title: "Sunday Services", lines: ["First Service &middot; 7:30 AM", "Second Service &middot; 10:00 AM"], note: "Come and worship with us. Invite someone too!", cdl: "First Service starts in", off: 1, h: 7, m: 30, dur: 270, recur: "RRULE:FREQ=WEEKLY", ctitle: "Sunday Service - TCLC Nigeria", cdet: "First Service 7:30 AM, Second Service 10:00 AM every Sunday.", share: "Join us this Sunday at TCLC: First Service 7:30 AM, Second Service 10:00 AM. " },
+                "sunday-day": { tag: "Today, Sunday", title: "Sunday Services", lines: ["First Service &middot; 7:30 AM", "Second Service &middot; 10:00 AM"], note: "It is the Lord&rsquo;s Day. Come and worship with us.", cdl: "", off: 0, h: 7, m: 30, dur: 270, recur: "RRULE:FREQ=WEEKLY", ctitle: "Sunday Service - TCLC Nigeria", cdet: "First Service 7:30 AM, Second Service 10:00 AM every Sunday.", share: "Join us today at TCLC: First Service 7:30 AM, Second Service 10:00 AM. " },
+                "lords-eve": { tag: "Tomorrow Night", title: "The Lords&rsquo; Night", lines: ["First Friday &middot; 11:00 PM"], note: "Prepare your heart for a night in His presence.", cdl: "The Lords\u2019 Night starts in", off: 1, h: 23, m: 0, dur: 120, recur: "RRULE:FREQ=MONTHLY;BYDAY=1FR", ctitle: "The Lords\u2019 Night - TCLC Nigeria", cdet: "The Lords\u2019 Night, first Friday of every month, 11:00 PM.", share: "Join us for The Lords\u2019 Night at TCLC, first Friday, 11:00 PM. " },
+                "lords-day": { tag: "Tonight", title: "The Lords&rsquo; Night", lines: ["First Friday &middot; 11:00 PM"], note: "Do not miss it. Come and be blessed!", cdl: "The Lords\u2019 Night starts in", off: 0, h: 23, m: 0, dur: 120, recur: "RRULE:FREQ=MONTHLY;BYDAY=1FR", ctitle: "The Lords\u2019 Night - TCLC Nigeria", cdet: "The Lords\u2019 Night, first Friday of every month, 11:00 PM.", share: "Join us tonight for The Lords\u2019 Night at TCLC, 11:00 PM. " }
+            };
+
+            function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+            function pickProg(n) {
                 var d = n.getDay(), h = n.getHours();
                 var t = new Date(n); t.setDate(t.getDate() + 1);
                 if (d === 2 && h >= 12) return "midweek-eve";
@@ -576,33 +607,158 @@
                 return null;
             }
 
-            var params = null;
-            try { params = new URLSearchParams(window.location.search); } catch (e) { }
-            var forced = params ? params.get("reminder") : null;
-            var isPreview = !!(forced && R[forced]);
-            var now = lagosNow();
-            var key = isPreview ? forced : pick(now);
-            if (!key) return;
-
-            var dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
-            var seenKey = "tclcReminderSeen:" + key + ":" + dayKey;
-            if (!isPreview) {
-                try { if (localStorage.getItem(seenKey)) return; } catch (e) { }
+            function cdTarget(key, n) {
+                var p = P[key], y = n.getFullYear(), mo = n.getMonth(), d = n.getDate();
+                if (key === "sunday-day") { var t1 = new Date(y, mo, d, 7, 30); return n < t1 ? t1 : new Date(y, mo, d, 10, 0); }
+                return new Date(y, mo, d + p.off, p.h, p.m);
+            }
+            function cdLabel(key, n) {
+                if (key === "sunday-day") { var t1 = new Date(n.getFullYear(), n.getMonth(), n.getDate(), 7, 30); return n < t1 ? "First Service starts in" : "Second Service starts in"; }
+                return P[key].cdl;
+            }
+            function cdText(label, target, n) {
+                var ms = target - n;
+                if (ms <= 0) return "Happening now";
+                var mins = Math.floor(ms / 60000), days = Math.floor(mins / 1440), hrs = Math.floor((mins % 1440) / 60), mm = mins % 60, t;
+                if (days >= 1) t = days + (days > 1 ? " days " : " day ") + hrs + " hr";
+                else if (hrs >= 1) t = hrs + " hr " + mm + " min";
+                else t = mm + " min";
+                return label + " " + t;
+            }
+            function carolCd(n) {
+                var today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+                var day = new Date(CAROL_Y, CAROL_M, CAROL_D);
+                var diff = Math.round((day - today) / 86400000);
+                if (diff > 1) return diff + " days to go";
+                if (diff === 1) return "Tomorrow!";
+                if (diff === 0) {
+                    if (CAROL_HOUR >= 0) { var t = new Date(CAROL_Y, CAROL_M, CAROL_D, CAROL_HOUR, CAROL_MIN); if (t > n) return cdText("Starts in", t, n); }
+                    return "Today!";
+                }
+                return "";
             }
 
-            var el = document.getElementById("tclcReminderPopup");
-            if (!el) return;
-            var r = R[key];
-            var lines = "";
-            for (var i = 0; i < r.lines.length; i++) { lines += '<div class="tclc-rem-line">' + r.lines[i] + '</div>'; }
-            document.getElementById("tclcRemTag").innerHTML = r.tag;
-            document.getElementById("tclcRemTitle").innerHTML = r.title;
-            document.getElementById("tclcRemLines").innerHTML = lines;
-            document.getElementById("tclcRemNote").innerHTML = r.note;
+            function ymdhms(dt) { return dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate()) + "T" + pad(dt.getHours()) + pad(dt.getMinutes()) + "00"; }
+            function ymd(dt) { return dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate()); }
+            function calUrl(title, start, dur, recur, details, loc) {
+                var u = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title);
+                if (dur > 0) { var end = new Date(start.getTime() + dur * 60000); u += "&dates=" + ymdhms(start) + "/" + ymdhms(end) + "&ctz=Africa%2FLagos"; }
+                else { var e = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1); u += "&dates=" + ymd(start) + "/" + ymd(e); }
+                if (recur) u += "&recur=" + encodeURIComponent(recur);
+                if (details) u += "&details=" + encodeURIComponent(details);
+                if (loc) u += "&location=" + encodeURIComponent(loc);
+                return u;
+            }
 
-            function closeIt() { el.classList.remove("show"); }
-            document.getElementById("tclcRemClose").addEventListener("click", closeIt);
-            document.getElementById("tclcRemLater").addEventListener("click", closeIt);
+            function startFx(card, canvas, mode) {
+                try {
+                    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return function () { };
+                    var ctx = canvas.getContext("2d"), dpr = window.devicePixelRatio || 1;
+                    var W = card.clientWidth, H = card.scrollHeight;
+                    canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.height = H + "px";
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    var snow = mode === "snow", N = snow ? 55 : 26, ps = [], i;
+                    for (i = 0; i < N; i++) {
+                        ps.push({ x: Math.random() * W, y: Math.random() * H, r: snow ? 1 + Math.random() * 2.6 : .8 + Math.random() * 1.8, v: snow ? .35 + Math.random() * 1.1 : .12 + Math.random() * .35, p: Math.random() * 6.28, s: .008 + Math.random() * .02 });
+                    }
+                    var raf = 0, stopped = false;
+                    function frame() {
+                        if (stopped) return;
+                        ctx.clearRect(0, 0, W, H);
+                        for (var j = 0; j < ps.length; j++) {
+                            var q = ps[j];
+                            q.p += q.s;
+                            if (snow) {
+                                q.y += q.v; q.x += Math.sin(q.p) * .4;
+                                if (q.y > H + 5) { q.y = -5; q.x = Math.random() * W; }
+                                ctx.fillStyle = "rgba(255,255,255," + (.5 + .4 * Math.abs(Math.sin(q.p))) + ")";
+                            } else {
+                                q.y -= q.v; q.x += Math.sin(q.p) * .2;
+                                if (q.y < -5) { q.y = H + 5; q.x = Math.random() * W; }
+                                ctx.fillStyle = "rgba(244,213,106," + (.25 + .6 * Math.abs(Math.sin(q.p * 2))) + ")";
+                            }
+                            ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.2832); ctx.fill();
+                        }
+                        raf = requestAnimationFrame(frame);
+                    }
+                    frame();
+                    return function () { stopped = true; cancelAnimationFrame(raf); };
+                } catch (e) { return function () { }; }
+            }
+
+            var forced = null;
+            try { forced = new URLSearchParams(window.location.search).get("reminder"); } catch (e) { }
+            var dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+            function seenK(k) { return "tclcReminderSeen:" + k + ":" + dayKey; }
+            function isSeen(k) { try { return !!localStorage.getItem(seenK(k)); } catch (e) { return false; } }
+            function markSeen(k) { try { localStorage.setItem(seenK(k), "1"); } catch (e) { } }
+
+            var key = null, isPreview = false;
+            if (forced && (forced === "carol" || has(P, forced))) { key = forced; isPreview = true; }
+            else {
+                var cand = [], pk = pickProg(now);
+                if (pk) cand.push(pk);
+                if (carolOn) cand.push("carol");
+                for (var c = 0; c < cand.length; c++) { if (!isSeen(cand[c])) { key = cand[c]; break; } }
+            }
+            if (!key) return;
+
+            var el = g("tclcReminderPopup"), card = g("tclcRemCard");
+            if (!el || !card) return;
+            var isCarol = key === "carol";
+            card.className = "tclc-rem-card" + (isCarol ? " tclc-carol" : "");
+
+            var carolTime = CAROL_TIME_TEXT ? " &middot; " + CAROL_TIME_TEXT : "";
+            var carolLoc = CAROL_VENUE || "The City of the Lords\u2019 Church";
+            var carolPlain = "You are invited to A Christmas Carol at The City of the Lords\u2019 Church, Sunday 20 December 2026" + (CAROL_TIME_TEXT ? " at " + CAROL_TIME_TEXT : "") + (CAROL_VENUE ? ", " + CAROL_VENUE : "") + ". Come and sing with us! ";
+
+            var linesHtml = "", calHref = "#", shareText = "";
+            if (isCarol) {
+                g("tclcRemTag").innerHTML = "&#10052; Christmas 2026 &#10052;";
+                g("tclcRemTitle").innerHTML = "A Christmas Carol";
+                g("tclcRemSub").innerHTML = "Sunday, 20 December 2026";
+                if (CAROL_TIME_TEXT) linesHtml += '<div class="tclc-rem-line">&#128340; ' + CAROL_TIME_TEXT + '</div>';
+                if (CAROL_VENUE) linesHtml += '<div class="tclc-rem-line">&#128205; ' + CAROL_VENUE + '</div>';
+                g("tclcRemNote").innerHTML = "<em style=\"color:#f4d56a\">Joy to the world, the Lord is come!</em><br />Come and sing with us. Bring your family and friends!";
+                g("tclcRemLive").style.display = "none";
+                g("tclcRemWatch").style.display = "none";
+                g("tclcRemCarolLine").style.display = "none";
+                var cs = CAROL_HOUR >= 0 ? new Date(CAROL_Y, CAROL_M, CAROL_D, CAROL_HOUR, CAROL_MIN) : new Date(CAROL_Y, CAROL_M, CAROL_D);
+                calHref = calUrl("A Christmas Carol - TCLC Nigeria", cs, CAROL_HOUR >= 0 ? 180 : 0, "", "Come and sing with us. Bring your family and friends!", carolLoc);
+                shareText = carolPlain + SITE;
+            } else {
+                var p = P[key];
+                g("tclcRemTag").innerHTML = p.tag;
+                g("tclcRemTitle").innerHTML = p.title;
+                g("tclcRemSub").innerHTML = "";
+                for (var i = 0; i < p.lines.length; i++) { linesHtml += '<div class="tclc-rem-line">' + p.lines[i] + '</div>'; }
+                g("tclcRemNote").innerHTML = p.note;
+                g("tclcRemLive").style.display = "block";
+                g("tclcRemWatch").style.display = "block";
+                if (carolOn) {
+                    g("tclcRemCarolLine").innerHTML = "&#10052; Don&rsquo;t miss <strong>A Christmas Carol</strong> &middot; Sunday, 20 December" + carolTime;
+                    g("tclcRemCarolLine").style.display = "block";
+                } else { g("tclcRemCarolLine").style.display = "none"; }
+                var st = new Date(now.getFullYear(), now.getMonth(), now.getDate() + p.off, p.h, p.m);
+                calHref = calUrl(p.ctitle, st, p.dur, p.recur, p.cdet, "The City of the Lords\u2019 Church");
+                shareText = p.share + SITE;
+            }
+            g("tclcRemLines").innerHTML = linesHtml;
+            g("tclcRemCal").href = calHref;
+            g("tclcRemShare").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+
+            var cdEl = g("tclcRemCd"), cdTimer = 0, stopFx = function () { };
+            function updCd() {
+                var n = lagosNow();
+                var txt = isCarol ? carolCd(n) : cdText(cdLabel(key, n), cdTarget(key, n), n);
+                cdEl.textContent = txt;
+                cdEl.style.display = txt ? "inline-block" : "none";
+            }
+            updCd();
+
+            function closeIt() { el.classList.remove("show"); stopFx(); clearInterval(cdTimer); }
+            g("tclcRemClose").addEventListener("click", closeIt);
+            g("tclcRemLater").addEventListener("click", closeIt);
             el.addEventListener("click", function (ev) { if (ev.target === el) closeIt(); });
             document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeIt(); });
 
@@ -610,7 +766,9 @@
                 var cp = document.getElementById("tclcConventionPopup");
                 if (cp && cp.classList.contains("show")) return;
                 el.classList.add("show");
-                try { localStorage.setItem(seenKey, "1"); } catch (e) { }
+                stopFx = startFx(card, g("tclcRemFx"), isCarol ? "snow" : "gold");
+                cdTimer = setInterval(updCd, 30000);
+                if (!isPreview) markSeen(key);
             }, 1200);
         })();
     </script>
