@@ -513,7 +513,7 @@
             });
         })();
     </script>
-        <!-- TCLC PROGRAMME REMINDER POPUP -->
+            <!-- TCLC PROGRAMME REMINDER POPUP -->
     <style>
         .tclc-rem-overlay { position: fixed; inset: 0; background: rgba(5,8,30,.78); display: flex; align-items: center; justify-content: center; z-index: 100000; padding: 16px; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s ease; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
         .tclc-rem-overlay.show { opacity: 1; visibility: visible; }
@@ -534,6 +534,13 @@
         .tclc-rem-note { font-size: .92rem; color: rgba(255,255,255,.85); margin: 12px 0 14px; }
         .tclc-rem-live { background: rgba(244,213,106,.12); border: 1px dashed rgba(244,213,106,.55); border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-size: .84rem; color: #f4d56a; }
         .tclc-rem-carolline { background: rgba(196,20,47,.28); border: 1px solid rgba(244,213,106,.4); border-radius: 12px; padding: 9px 12px; margin: 0 0 12px; font-size: .84rem; color: #fff; }
+        .tclc-rem-dec { text-align: left; margin: 0 0 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 0 12px; }
+        .tclc-rem-dec summary { cursor: pointer; padding: 10px 0; font-weight: 700; font-size: .84rem; color: #f4d56a; list-style: none; text-align: center; }
+        .tclc-rem-dec summary::-webkit-details-marker { display: none; }
+        .tclc-rem-declist { padding: 2px 0 8px; }
+        .tclc-rem-decitem { padding: 7px 0; border-top: 1px solid rgba(255,255,255,.1); font-size: .8rem; line-height: 1.35; }
+        .tclc-rem-decitem b { display: block; color: #f4d56a; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
+        .tclc-rem-decitem span { color: rgba(255,255,255,.92); }
         .tclc-rem-btn { display: block; width: 100%; padding: 13px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; background: linear-gradient(135deg, #f7e08a, #c9a227); color: #070D2E; border: none; cursor: pointer; margin-top: 8px; }
         .tclc-rem-btn-outline { background: none; border: 2px solid #f4d56a; color: #f4d56a; }
         .tclc-rem-row { display: flex; gap: 8px; margin-top: 10px; }
@@ -555,6 +562,7 @@
                 <div id="tclcRemNote" class="tclc-rem-note"></div>
                 <div id="tclcRemLive" class="tclc-rem-live">&#128250; Can&rsquo;t be there in person? Join us live online. All our services are streamed.</div>
                 <div id="tclcRemCarolLine" class="tclc-rem-carolline"></div>
+                <div id="tclcRemDec"></div>
                 <a class="tclc-rem-btn" href="/Events">See details</a>
                 <a id="tclcRemWatch" class="tclc-rem-btn tclc-rem-btn-outline" href="https://www.youtube.com/@@tclcnigeria/live" target="_blank" rel="noopener">Watch live online</a>
                 <div class="tclc-rem-row">
@@ -573,8 +581,25 @@
             var CAROL_VENUE = "";
             var SITE = "https://tclcnigeria.com";
 
+            var DEC = [
+                ["Fri 4 Dec", "Tehilah Night", "Psalm 40:3"],
+                ["Sun 6 Dec", "The Power of Thanksgiving, Part 1: Multiplication", "John 6:11"],
+                ["Sun 13 Dec", "The Power of Thanksgiving, Part 2: Wholeness", "Luke 17:17-19"],
+                ["Sun 20 Dec", "Christmas Carol: The Sacrifice of Praise", "Hebrews 13:15"],
+                ["Fri 25 Dec", "Christmas Day: Immanuel", "Matthew 1:23"],
+                ["Sun 27 Dec", "The Power of Thanksgiving, Part 3: Total Victory", "2 Chronicles 20:20-25"],
+                ["Tue 29 - Thu 31 Dec", "End of Year 72-Hour Prayer &amp; Fasting: Taking Possession", "Joshua 1:3-5"]
+            ];
+            var SUN = {
+                "2026-12-6": { part: "Part 1", name: "Multiplication", verse: "John 6:11" },
+                "2026-12-13": { part: "Part 2", name: "Wholeness", verse: "Luke 17:17-19" },
+                "2026-12-27": { part: "Part 3", name: "Total Victory", verse: "2 Chronicles 20:20-25" }
+            };
+
             function pad(n) { return (n < 10 ? "0" : "") + n; }
             function g(id) { return document.getElementById(id); }
+            function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+            function dkey(dt) { return dt.getFullYear() + "-" + (dt.getMonth() + 1) + "-" + dt.getDate(); }
             function lagosNow() {
                 try { return new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Lagos" })); }
                 catch (e) { return new Date(); }
@@ -592,19 +617,41 @@
                 "lords-day": { tag: "Tonight", title: "The Lords&rsquo; Night", lines: ["First Friday &middot; 11:00 PM"], note: "Do not miss it. Come and be blessed!", cdl: "The Lords\u2019 Night starts in", off: 0, h: 23, m: 0, dur: 120, recur: "RRULE:FREQ=MONTHLY;BYDAY=1FR", ctitle: "The Lords\u2019 Night - TCLC Nigeria", cdet: "The Lords\u2019 Night, first Friday of every month, 11:00 PM.", share: "Join us tonight for The Lords\u2019 Night at TCLC, 11:00 PM. " }
             };
 
-            function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
-
             function pickProg(n) {
                 var d = n.getDay(), h = n.getHours();
                 var t = new Date(n); t.setDate(t.getDate() + 1);
                 if (d === 2 && h >= 12) return "midweek-eve";
                 if (d === 3 && h < 10) return "midweek-day";
                 if (d === 3 && h >= 10 && h < 18) return "bible-day";
-                if (d === 6 && h >= 12) return "sunday-eve";
-                if (d === 0 && h < 10) return "sunday-day";
+                if (d === 6 && h >= 12) return dkey(t) === "2026-12-20" ? null : "sunday-eve";
+                if (d === 0 && h < 10) return dkey(n) === "2026-12-20" ? null : "sunday-day";
                 if (d === 4 && h >= 12 && t.getDay() === 5 && t.getDate() <= 7) return "lords-eve";
                 if (d === 5 && h >= 8 && h < 23 && n.getDate() <= 7) return "lords-day";
                 return null;
+            }
+            function pickSpecial(n) {
+                if (n >= new Date(2026, 11, 24, 12, 0, 0) && n <= new Date(2026, 11, 25, 17, 59, 59)) return "xmas";
+                if (n >= new Date(2026, 11, 27, 12, 0, 0) && n <= new Date(2026, 11, 31, 23, 59, 59)) return "fast";
+                return null;
+            }
+            function spDay(key, n) {
+                var inDec = n.getMonth() === 11;
+                if (key === "xmas") return (inDec && n.getDate() >= 24 && n.getDate() <= 25) ? n.getDate() : 24;
+                return (inDec && n.getDate() >= 27 && n.getDate() <= 31) ? n.getDate() : 28;
+            }
+            function spCd(key, n) {
+                var d = spDay(key, n);
+                if (key === "xmas") return d === 24 ? "Tomorrow!" : "Today!";
+                if (d === 27) return "2 days to go";
+                if (d === 28) return "Tomorrow!";
+                return "Happening now";
+            }
+            function spTag(key, n) {
+                var d = spDay(key, n);
+                if (key === "xmas") return d === 24 ? "Tomorrow, Friday" : "Today, Friday";
+                if (d === 27) return "This Tuesday";
+                if (d === 28) return "Starts Tomorrow";
+                return d === 31 ? "Final Day" : "Day " + (d - 28) + " of 3";
             }
 
             function cdTarget(key, n) {
@@ -640,10 +687,10 @@
 
             function ymdhms(dt) { return dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate()) + "T" + pad(dt.getHours()) + pad(dt.getMinutes()) + "00"; }
             function ymd(dt) { return dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate()); }
-            function calUrl(title, start, dur, recur, details, loc) {
+            function calUrl(title, start, dur, recur, details, loc, endAll) {
                 var u = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title);
                 if (dur > 0) { var end = new Date(start.getTime() + dur * 60000); u += "&dates=" + ymdhms(start) + "/" + ymdhms(end) + "&ctz=Africa%2FLagos"; }
-                else { var e = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1); u += "&dates=" + ymd(start) + "/" + ymd(e); }
+                else { var e = endAll || new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1); u += "&dates=" + ymd(start) + "/" + ymd(e); }
                 if (recur) u += "&recur=" + encodeURIComponent(recur);
                 if (details) u += "&details=" + encodeURIComponent(details);
                 if (loc) u += "&location=" + encodeURIComponent(loc);
@@ -688,15 +735,20 @@
 
             var forced = null;
             try { forced = new URLSearchParams(window.location.search).get("reminder"); } catch (e) { }
-            var dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+            var dayKey = dkey(now);
             function seenK(k) { return "tclcReminderSeen:" + k + ":" + dayKey; }
             function isSeen(k) { try { return !!localStorage.getItem(seenK(k)); } catch (e) { return false; } }
             function markSeen(k) { try { localStorage.setItem(seenK(k), "1"); } catch (e) { } }
+            function cntK() { return "tclcReminderCount:" + dayKey; }
+            function getCount() { try { return parseInt(localStorage.getItem(cntK()) || "0", 10) || 0; } catch (e) { return 0; } }
+            function bump() { try { localStorage.setItem(cntK(), String(getCount() + 1)); } catch (e) { } }
 
             var key = null, isPreview = false;
-            if (forced && (forced === "carol" || has(P, forced))) { key = forced; isPreview = true; }
+            if (forced && (forced === "carol" || forced === "xmas" || forced === "fast" || has(P, forced))) { key = forced; isPreview = true; }
             else {
-                var cand = [], pk = pickProg(now);
+                if (getCount() >= 2) return;
+                var cand = [], sp0 = pickSpecial(now), pk = pickProg(now);
+                if (sp0) cand.push(sp0);
                 if (pk) cand.push(pk);
                 if (carolOn) cand.push("carol");
                 for (var c = 0; c < cand.length; c++) { if (!isSeen(cand[c])) { key = cand[c]; break; } }
@@ -706,42 +758,82 @@
             var el = g("tclcReminderPopup"), card = g("tclcRemCard");
             if (!el || !card) return;
             var isCarol = key === "carol";
-            card.className = "tclc-rem-card" + (isCarol ? " tclc-carol" : "");
+            var isSpecial = key === "xmas" || key === "fast";
+            card.className = "tclc-rem-card" + ((isCarol || key === "xmas") ? " tclc-carol" : "");
+
+            var decHtml = '<details class="tclc-rem-dec"><summary>&#128197; All December programmes</summary><div class="tclc-rem-declist">';
+            for (var di = 0; di < DEC.length; di++) { decHtml += '<div class="tclc-rem-decitem"><b>' + DEC[di][0] + '</b><span>' + DEC[di][1] + ' &middot; ' + DEC[di][2] + '</span></div>'; }
+            decHtml += '</div></details>';
+            g("tclcRemDec").innerHTML = decHtml;
 
             var carolTime = CAROL_TIME_TEXT ? " &middot; " + CAROL_TIME_TEXT : "";
             var carolLoc = CAROL_VENUE || "The City of the Lords\u2019 Church";
-            var carolPlain = "You are invited to A Christmas Carol at The City of the Lords\u2019 Church, Sunday 20 December 2026" + (CAROL_TIME_TEXT ? " at " + CAROL_TIME_TEXT : "") + (CAROL_VENUE ? ", " + CAROL_VENUE : "") + ". Come and sing with us! ";
+            var carolPlain = "You are invited to A Christmas Carol - The Sacrifice of Praise (Hebrews 13:15) at The City of the Lords\u2019 Church, Sunday 20 December 2026" + (CAROL_TIME_TEXT ? " at " + CAROL_TIME_TEXT : "") + (CAROL_VENUE ? ", " + CAROL_VENUE : "") + ". Come and sing with us! ";
 
             var linesHtml = "", calHref = "#", shareText = "";
+            g("tclcRemLive").style.display = "block";
+            g("tclcRemWatch").style.display = "block";
+            g("tclcRemCarolLine").style.display = "none";
+
             if (isCarol) {
                 g("tclcRemTag").innerHTML = "&#10052; Christmas 2026 &#10052;";
                 g("tclcRemTitle").innerHTML = "A Christmas Carol";
-                g("tclcRemSub").innerHTML = "Sunday, 20 December 2026";
+                g("tclcRemSub").innerHTML = "The Sacrifice of Praise &middot; Hebrews 13:15";
+                linesHtml += '<div class="tclc-rem-line">&#128197; Sunday, 20 December 2026</div>';
                 if (CAROL_TIME_TEXT) linesHtml += '<div class="tclc-rem-line">&#128340; ' + CAROL_TIME_TEXT + '</div>';
                 if (CAROL_VENUE) linesHtml += '<div class="tclc-rem-line">&#128205; ' + CAROL_VENUE + '</div>';
                 g("tclcRemNote").innerHTML = "<em style=\"color:#f4d56a\">Joy to the world, the Lord is come!</em><br />Come and sing with us. Bring your family and friends!";
                 g("tclcRemLive").style.display = "none";
                 g("tclcRemWatch").style.display = "none";
-                g("tclcRemCarolLine").style.display = "none";
                 var cs = CAROL_HOUR >= 0 ? new Date(CAROL_Y, CAROL_M, CAROL_D, CAROL_HOUR, CAROL_MIN) : new Date(CAROL_Y, CAROL_M, CAROL_D);
-                calHref = calUrl("A Christmas Carol - TCLC Nigeria", cs, CAROL_HOUR >= 0 ? 180 : 0, "", "Come and sing with us. Bring your family and friends!", carolLoc);
+                calHref = calUrl("A Christmas Carol - TCLC Nigeria", cs, CAROL_HOUR >= 0 ? 180 : 0, "", "The Sacrifice of Praise - Hebrews 13:15. Come and sing with us!", carolLoc);
                 shareText = carolPlain + SITE;
+            } else if (isSpecial) {
+                g("tclcRemTag").innerHTML = spTag(key, now);
+                if (key === "xmas") {
+                    g("tclcRemTitle").innerHTML = "Christmas Day";
+                    g("tclcRemSub").innerHTML = "Immanuel &middot; Matthew 1:23";
+                    linesHtml += '<div class="tclc-rem-line">&#128197; Friday, 25 December 2026</div>';
+                    g("tclcRemNote").innerHTML = "God with us! Come and celebrate the birth of our Saviour with us.";
+                    calHref = calUrl("Christmas Day - TCLC Nigeria", new Date(2026, 11, 25), 0, "", "Immanuel - Matthew 1:23", "The City of the Lords\u2019 Church");
+                    shareText = "Join us at TCLC for Christmas Day, Friday 25 December: Immanuel (Matthew 1:23). " + SITE;
+                } else {
+                    g("tclcRemTitle").innerHTML = "72-Hour Prayer &amp; Fasting";
+                    g("tclcRemSub").innerHTML = "Taking Possession &middot; Joshua 1:3-5";
+                    linesHtml += '<div class="tclc-rem-line">&#128197; Tuesday 29 &ndash; Thursday 31 December</div>';
+                    g("tclcRemNote").innerHTML = "End the year on your knees. Come, pray and take possession!";
+                    calHref = calUrl("72-Hour Prayer and Fasting - TCLC Nigeria", new Date(2026, 11, 29), 0, "", "End of year prayer and fasting. Taking Possession - Joshua 1:3-5", "The City of the Lords\u2019 Church", new Date(2027, 0, 1));
+                    shareText = "Join us for the End of Year 72-Hour Prayer and Fasting at TCLC, Tuesday 29 - Thursday 31 December. Theme: Taking Possession (Joshua 1:3-5). " + SITE;
+                }
             } else {
                 var p = P[key];
+                var title = p.title, sub = "", share = p.share + SITE;
+                var evDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + p.off);
+                if (key.indexOf("sunday") === 0) {
+                    var si = SUN[dkey(evDate)] || (isPreview ? SUN["2026-12-6"] : null);
+                    if (si) {
+                        title = "The Power of Thanksgiving";
+                        sub = si.part + " &middot; " + si.name + " &middot; " + si.verse;
+                        share = "Join us at TCLC this Sunday: The Power of Thanksgiving, " + si.part + " - " + si.name + " (" + si.verse + "). First Service 7:30 AM, Second Service 10:00 AM. " + SITE;
+                    }
+                }
+                if (key.indexOf("lords") === 0 && (dkey(evDate) === "2026-12-4" || isPreview)) {
+                    title = "Tehilah Night";
+                    sub = "The Lords&rsquo; Night &middot; Psalm 40:3";
+                    share = "Join us for Tehilah Night (Psalm 40:3) at TCLC, 11:00 PM. " + SITE;
+                }
                 g("tclcRemTag").innerHTML = p.tag;
-                g("tclcRemTitle").innerHTML = p.title;
-                g("tclcRemSub").innerHTML = "";
+                g("tclcRemTitle").innerHTML = title;
+                g("tclcRemSub").innerHTML = sub;
                 for (var i = 0; i < p.lines.length; i++) { linesHtml += '<div class="tclc-rem-line">' + p.lines[i] + '</div>'; }
                 g("tclcRemNote").innerHTML = p.note;
-                g("tclcRemLive").style.display = "block";
-                g("tclcRemWatch").style.display = "block";
-                if (carolOn) {
-                    g("tclcRemCarolLine").innerHTML = "&#10052; Don&rsquo;t miss <strong>A Christmas Carol</strong> &middot; Sunday, 20 December" + carolTime;
-                    g("tclcRemCarolLine").style.display = "block";
-                } else { g("tclcRemCarolLine").style.display = "none"; }
                 var st = new Date(now.getFullYear(), now.getMonth(), now.getDate() + p.off, p.h, p.m);
                 calHref = calUrl(p.ctitle, st, p.dur, p.recur, p.cdet, "The City of the Lords\u2019 Church");
-                shareText = p.share + SITE;
+                shareText = share;
+            }
+            if (!isCarol && carolOn) {
+                g("tclcRemCarolLine").innerHTML = "&#10052; Don&rsquo;t miss <strong>A Christmas Carol</strong> &middot; Sunday, 20 December" + carolTime;
+                g("tclcRemCarolLine").style.display = "block";
             }
             g("tclcRemLines").innerHTML = linesHtml;
             g("tclcRemCal").href = calHref;
@@ -750,7 +842,7 @@
             var cdEl = g("tclcRemCd"), cdTimer = 0, stopFx = function () { };
             function updCd() {
                 var n = lagosNow();
-                var txt = isCarol ? carolCd(n) : cdText(cdLabel(key, n), cdTarget(key, n), n);
+                var txt = isCarol ? carolCd(n) : (isSpecial ? spCd(key, n) : cdText(cdLabel(key, n), cdTarget(key, n), n));
                 cdEl.textContent = txt;
                 cdEl.style.display = txt ? "inline-block" : "none";
             }
@@ -766,9 +858,9 @@
                 var cp = document.getElementById("tclcConventionPopup");
                 if (cp && cp.classList.contains("show")) return;
                 el.classList.add("show");
-                stopFx = startFx(card, g("tclcRemFx"), isCarol ? "snow" : "gold");
+                stopFx = startFx(card, g("tclcRemFx"), (isCarol || key === "xmas") ? "snow" : "gold");
                 cdTimer = setInterval(updCd, 30000);
-                if (!isPreview) markSeen(key);
+                if (!isPreview) { markSeen(key); bump(); }
             }, 1200);
         })();
     </script>
