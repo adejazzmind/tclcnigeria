@@ -527,6 +527,8 @@
         .tclc-rem-line { background: rgba(255,255,255,.1); border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-weight: 600; }
         .tclc-rem-note { font-size: .92rem; color: rgba(255,255,255,.8); margin: 14px 0 18px; }
         .tclc-rem-btn { display: block; width: 100%; padding: 13px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; background: linear-gradient(135deg, #f4d56a, #c9a227); color: #070D2E; border: none; cursor: pointer; }
+        .tclc-rem-live { background: rgba(244,213,106,.12); border: 1px dashed rgba(244,213,106,.55); border-radius: 12px; padding: 10px 12px; margin: 0 0 14px; font-size: .85rem; color: #f4d56a; }
+        .tclc-rem-btn-outline { background: none; border: 2px solid #f4d56a; color: #f4d56a; margin-top: 8px; }
         .tclc-rem-later { display: block; width: 100%; margin-top: 8px; background: none; border: none; color: rgba(255,255,255,.7); font-size: .88rem; padding: 8px; cursor: pointer; }
     </style>
     <div id="tclcReminderPopup" class="tclc-rem-overlay" role="dialog" aria-label="Programme reminder">
@@ -538,7 +540,9 @@
             <div id="tclcRemTitle" class="tclc-rem-title"></div>
             <div id="tclcRemLines"></div>
             <div id="tclcRemNote" class="tclc-rem-note"></div>
+            <div class="tclc-rem-live">&#128250; Can&rsquo;t be there in person? Join us live online. All our services are streamed.</div>
             <a class="tclc-rem-btn" href="/Events">See details</a>
+            <a class="tclc-rem-btn tclc-rem-btn-outline" href="https://www.youtube.com/@@tclcnigeria/live" target="_blank" rel="noopener">Watch live online</a>
             <button type="button" id="tclcRemLater" class="tclc-rem-later">Maybe later</button>
         </div>
     </div>
