@@ -608,6 +608,8 @@
             var carolOn = now >= new Date(2026, 11, 4, 0, 0, 0) && now <= new Date(CAROL_Y, CAROL_M, CAROL_D, 23, 59, 59);
 
             var P = {
+                "midweek-2d": { tag: "In 2 days, Wednesday", title: "Faith Clinic &amp; Bible Study", lines: ["Faith Clinic &middot; 10:00 AM", "Bible Study &middot; 6:00 PM"], note: "Plan ahead and bring someone with you!", cdl: "Faith Clinic starts in", off: 2, h: 10, m: 0, dur: 90, recur: "RRULE:FREQ=WEEKLY", ctitle: "Faith Clinic - TCLC Nigeria", cdet: "Faith Clinic 10:00 AM and Bible Study 6:00 PM every Wednesday.", share: "Join us at TCLC this Wednesday: Faith Clinic 10:00 AM and Bible Study 6:00 PM. " },
+                "sunday-2d": { tag: "In 2 days, Sunday", title: "Sunday Services", lines: ["First Service &middot; 7:30 AM", "Second Service &middot; 10:00 AM"], note: "Start preparing your heart. Invite someone too!", cdl: "First Service starts in", off: 2, h: 7, m: 30, dur: 270, recur: "RRULE:FREQ=WEEKLY", ctitle: "Sunday Service - TCLC Nigeria", cdet: "First Service 7:30 AM, Second Service 10:00 AM every Sunday.", share: "Join us this Sunday at TCLC: First Service 7:30 AM, Second Service 10:00 AM. " },
                 "midweek-eve": { tag: "Tomorrow, Wednesday", title: "Faith Clinic &amp; Bible Study", lines: ["Faith Clinic &middot; 10:00 AM", "Bible Study &middot; 6:00 PM"], note: "A gentle reminder. We look forward to seeing you!", cdl: "Faith Clinic starts in", off: 1, h: 10, m: 0, dur: 90, recur: "RRULE:FREQ=WEEKLY", ctitle: "Faith Clinic - TCLC Nigeria", cdet: "Faith Clinic 10:00 AM and Bible Study 6:00 PM every Wednesday.", share: "Join us at TCLC this Wednesday: Faith Clinic 10:00 AM and Bible Study 6:00 PM. " },
                 "midweek-day": { tag: "Today, Wednesday", title: "Faith Clinic &amp; Bible Study", lines: ["Faith Clinic &middot; 10:00 AM", "Bible Study &middot; 6:00 PM"], note: "Join us today. God has something for you.", cdl: "Faith Clinic starts in", off: 0, h: 10, m: 0, dur: 90, recur: "RRULE:FREQ=WEEKLY", ctitle: "Faith Clinic - TCLC Nigeria", cdet: "Faith Clinic 10:00 AM and Bible Study 6:00 PM every Wednesday.", share: "Join us at TCLC today: Faith Clinic 10:00 AM and Bible Study 6:00 PM. " },
                 "bible-day": { tag: "Tonight", title: "Bible Study", lines: ["Bible Study &middot; 6:00 PM"], note: "Come with your Bible and an open heart.", cdl: "Bible Study starts in", off: 0, h: 18, m: 0, dur: 90, recur: "RRULE:FREQ=WEEKLY", ctitle: "Bible Study - TCLC Nigeria", cdet: "Bible Study 6:00 PM every Wednesday.", share: "Join us tonight at TCLC for Bible Study, 6:00 PM. " },
@@ -619,14 +621,14 @@
 
             function pickProg(n) {
                 var d = n.getDay(), h = n.getHours();
-                var t = new Date(n); t.setDate(t.getDate() + 1);
+                var t = new Date(n); t.setDate(t.getDate() + 1); var t2 = new Date(n); t2.setDate(t2.getDate() + 2);
                 if (d === 2 && h >= 12) return "midweek-eve";
                 if (d === 3 && h < 10) return "midweek-day";
                 if (d === 3 && h >= 10 && h < 18) return "bible-day";
                 if (d === 6 && h >= 12) return dkey(t) === "2026-12-20" ? null : "sunday-eve";
                 if (d === 0 && h < 10) return dkey(n) === "2026-12-20" ? null : "sunday-day";
                 if (d === 4 && h >= 12 && t.getDay() === 5 && t.getDate() <= 7) return "lords-eve";
-                if (d === 5 && h >= 8 && h < 23 && n.getDate() <= 7) return "lords-day";
+                if (d === 5 && h >= 8 && h < 23 && n.getDate() <= 7) return "lords-day"; if (d === 1 && h >= 8) return "midweek-2d"; if (d === 5 && h >= 8) return dkey(t2) === "2026-12-20" ? null : "sunday-2d";
                 return null;
             }
             function pickSpecial(n) {
