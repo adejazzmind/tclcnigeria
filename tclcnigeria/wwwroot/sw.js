@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tclcnigeria-v4';
+const CACHE_NAME = 'tclcnigeria-v5';
 const OFFLINE_URL = '/offline.html';
 
 const STATIC_ASSETS = [
@@ -91,6 +91,37 @@ self.addEventListener('fetch', event => {
           return caches.match(OFFLINE_URL);
         }
       });
+    })
+  );
+});
+
+// ---- Push notifications ----
+self.addEventListener('push', event => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (e) { d = { body: event.data ? event.data.text() : '' }; }
+  const title = d.title || 'TCLC Nigeria';
+  event.waitUntil(self.registration.showNotification(title, {
+    body: d.body || '',
+    icon: '/images/tclc-logo.png',
+    badge: '/images/tclc-logo.png',
+    tag: d.tag || undefined,
+    data: { url: d.url || '/' }
+  }));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || '/';
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+      for (const c of list) {
+        if (c.url.indexOf(self.location.origin) === 0 && 'focus' in c) {
+          c.focus();
+          if ('navigate' in c) c.navigate(url);
+          return;
+        }
+      }
+      return clients.openWindow(url);
     })
   );
 });
