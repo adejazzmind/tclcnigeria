@@ -11,5 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ask the site to send any reminders that are due
+        env:
+          PUSH_KEY: ${{ secrets.PUSH_CRON_KEY }}
         run: |
-          curl -sS --max-time 170 --retry 2 --retry-delay 15 -X POST -H "X-Push-Key: ${{ secrets.PUSH_CRON_KEY }}" -d "" https://tclcnigeria.com/api/push/send
+          KEY=$(printf '%s' "$PUSH_KEY" | tr -d '[:space:]')
+          curl -sS --max-time 170 --retry 2 --retry-delay 15 -X POST -H "X-Push-Key: $KEY" -d "" https://tclcnigeria.com/api/push/send

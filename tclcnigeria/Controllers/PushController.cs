@@ -197,7 +197,7 @@ namespace tclcnigeria.Controllers
 
         private bool Authorized()
         {
-            var expected = _cfg["PUSH_CRON_KEY"];
+            var expected = (_cfg["PUSH_CRON_KEY"] ?? "").Trim();
             var supplied = Request.Headers["X-Push-Key"].ToString();
             if (string.IsNullOrEmpty(expected) || string.IsNullOrEmpty(supplied)) return false;
             return CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(supplied), Encoding.UTF8.GetBytes(expected));
@@ -207,7 +207,7 @@ namespace tclcnigeria.Controllers
         [HttpGet("status")]
         public IActionResult Status()
         {
-            var expected = _cfg["PUSH_CRON_KEY"] ?? "";
+            var expected = (_cfg["PUSH_CRON_KEY"] ?? "").Trim();
             var fp = expected.Length == 0 ? "" : Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(expected)))[..8];
             return Ok(new { configured = expected.Length > 0, length = expected.Length, fingerprint = fp });
         }
