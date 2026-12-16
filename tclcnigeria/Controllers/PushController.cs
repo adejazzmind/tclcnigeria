@@ -203,6 +203,14 @@ namespace tclcnigeria.Controllers
             return CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(supplied), Encoding.UTF8.GetBytes(expected));
         }
 
+        // Safe check: shows whether the key is set, its length, and a short fingerprint (not the key).
+        [HttpGet("status")]
+        public IActionResult Status()
+        {
+            var expected = _cfg["PUSH_CRON_KEY"] ?? "";
+            var fp = expected.Length == 0 ? "" : Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(expected)))[..8];
+            return Ok(new { configured = expected.Length > 0, length = expected.Length, fingerprint = fp });
+        }
         // Called by the GitHub timer. Sends whatever is due right now (Lagos time).
         [HttpPost("send")]
         public async Task<IActionResult> Send([FromQuery] bool test = false)
