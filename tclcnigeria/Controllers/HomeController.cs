@@ -23,6 +23,7 @@ namespace tclcnigeria.Controllers
         public IActionResult About() => View();
         public IActionResult Ministries() => View();
         public IActionResult Gallery() => View();
+        public IActionResult Resources() => View();
 
         public IActionResult Sermons()
         {

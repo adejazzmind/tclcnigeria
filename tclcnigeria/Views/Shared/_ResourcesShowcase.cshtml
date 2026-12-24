@@ -1,0 +1,118 @@
+<style>
+    .rs-sec { padding: 5rem 0; position: relative; overflow: hidden; background: linear-gradient(165deg, #0a1245 0%, #070D2E 55%, #1b0f40 100%); }
+    .rs-sec::before { content: ""; position: absolute; left: -120px; top: -120px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(244,213,106,.16), transparent 70%); }
+    .rs-sec::after { content: ""; position: absolute; right: -140px; bottom: -140px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(130,90,220,.22), transparent 70%); }
+    .rs-head { text-align: center; margin-bottom: 3rem; position: relative; z-index: 1; }
+    .rs-eyebrow { color: #f4d56a; font-size: .72rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+    .rs-h2 { color: #fff; font-family: var(--font-display); font-size: 2.4rem; margin: .5rem 0 .6rem; }
+    .rs-h2 em { color: #f4d56a; }
+    .rs-sub { color: rgba(255,255,255,.72); margin: 0; }
+    .rs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.6rem; position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; }
+    .rs-card { display: block; text-decoration: none; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.35); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+    .rs-card:hover { transform: translateY(-8px); box-shadow: 0 22px 50px rgba(0,0,0,.5); }
+    .rs-art { position: relative; height: 190px; overflow: hidden; }
+    .rs-ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); transform: translate(-50%, -50%); }
+    .rs-big { position: absolute; right: -28px; bottom: -44px; font-size: 11rem; color: rgba(255,255,255,.1); line-height: 1; }
+    .rs-badge { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 92px; height: 92px; border-radius: 50%; background: rgba(255,255,255,.14); border: 2px solid rgba(244,213,106,.75); box-shadow: 0 0 34px rgba(244,213,106,.35); display: flex; align-items: center; justify-content: center; font-size: 2.6rem; color: #f7e08a; }
+    .rs-pill { position: absolute; left: 14px; top: 14px; z-index: 3; background: #e8222e; color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: 1px; padding: 4px 12px; border-radius: 50px; text-transform: uppercase; }
+    .rs-body { padding: 1.15rem 1.4rem 1.35rem; }
+    .rs-title { font-family: var(--font-display); font-weight: 700; color: #0b1236; font-size: 1.15rem; margin: 0 0 .35rem; }
+    .rs-text { color: #5b6178; font-size: .88rem; margin: 0 0 .6rem; }
+    .rs-link { color: #c8102e; font-weight: 700; font-size: .85rem; }
+    .rs-link i { display: inline-block; transition: transform .25s ease; }
+    .rs-card:hover .rs-link i { transform: translateX(5px); }
+</style>
+<section class="rs-sec">
+    <div class="container">
+        <div class="rs-head">
+            <span class="rs-eyebrow">Resources</span>
+            <h2 class="rs-h2">Grow In <em>Faith</em></h2>
+            <p class="rs-sub">Everything you need to stay connected, inspired and involved at TCLC.</p>
+        </div>
+        <div class="rs-grid">
+
+            <a class="rs-card" href="https://www.youtube.com/@@tclcnigeria/live" target="_blank" rel="noopener">
+                <div class="rs-art" style="background:linear-gradient(135deg,#2a3fc2 0%,#070D2E 100%);">
+                    <i class="bi bi-broadcast rs-big"></i>
+                    <span class="rs-ring" style="width:130px;height:130px;"></span><span class="rs-ring" style="width:190px;height:190px;"></span><span class="rs-ring" style="width:250px;height:250px;"></span>
+                    <span class="rs-badge"><i class="bi bi-play-circle-fill"></i></span>
+                </div>
+                <div class="rs-body">
+                    <h3 class="rs-title">Watch Live</h3>
+                    <p class="rs-text">Join our services online from anywhere in the world.</p>
+                    <span class="rs-link">Watch now <i class="bi bi-chevron-right"></i></span>
+                </div>
+            </a>
+
+            <a class="rs-card" href="/Sermons">
+                <div class="rs-art" style="background:linear-gradient(135deg,#a3122f 0%,#2a0409 100%);">
+                    <i class="bi bi-book rs-big"></i>
+                    <span class="rs-ring" style="width:130px;height:130px;"></span><span class="rs-ring" style="width:190px;height:190px;"></span><span class="rs-ring" style="width:250px;height:250px;"></span>
+                    <span class="rs-badge"><i class="bi bi-headphones"></i></span>
+                </div>
+                <div class="rs-body">
+                    <h3 class="rs-title">Get Inspired: Sermons</h3>
+                    <p class="rs-text">Be strengthened by messages from the Word of God.</p>
+                    <span class="rs-link">Listen now <i class="bi bi-chevron-right"></i></span>
+                </div>
+            </a>
+
+            <a class="rs-card" href="/Events">
+                <div class="rs-art" style="background:linear-gradient(135deg,#c9a227 0%,#5e4608 100%);">
+                    @if (DateTime.UtcNow.AddHours(1) <= new DateTime(2026, 12, 31, 23, 59, 59))
+                    {
+                        <span class="rs-pill">Christmas &amp; Year End</span>
+                    }
+                    <i class="bi bi-calendar-event rs-big"></i>
+                    <span class="rs-ring" style="width:130px;height:130px;"></span><span class="rs-ring" style="width:190px;height:190px;"></span><span class="rs-ring" style="width:250px;height:250px;"></span>
+                    <span class="rs-badge" style="color:#fff;"><i class="bi bi-calendar-event"></i></span>
+                </div>
+                <div class="rs-body">
+                    <h3 class="rs-title">Events &amp; Programmes</h3>
+                    <p class="rs-text">See what is coming up at TCLC and plan to be there.</p>
+                    <span class="rs-link">View programmes <i class="bi bi-chevron-right"></i></span>
+                </div>
+            </a>
+
+            <a class="rs-card" href="/Prayer">
+                <div class="rs-art" style="background:linear-gradient(135deg,#6a2fa0 0%,#1c0f3f 100%);">
+                    <i class="bi bi-heart-fill rs-big"></i>
+                    <span class="rs-ring" style="width:130px;height:130px;"></span><span class="rs-ring" style="width:190px;height:190px;"></span><span class="rs-ring" style="width:250px;height:250px;"></span>
+                    <span class="rs-badge"><i class="bi bi-heart-fill"></i></span>
+                </div>
+                <div class="rs-body">
+                    <h3 class="rs-title">Prayer Requests</h3>
+                    <p class="rs-text">Share your need and we will stand with you in prayer.</p>
+                    <span class="rs-link">Send a request <i class="bi bi-chevron-right"></i></span>
+                </div>
+            </a>
+
+            <a class="rs-card" href="/Ministries">
+                <div class="rs-art" style="background:linear-gradient(135deg,#12926a 0%,#05241c 100%);">
+                    <i class="bi bi-people-fill rs-big"></i>
+                    <span class="rs-ring" style="width:130px;height:130px;"></span><span class="rs-ring" style="width:190px;height:190px;"></span><span class="rs-ring" style="width:250px;height:250px;"></span>
+                    <span class="rs-badge"><i class="bi bi-people-fill"></i></span>
+                </div>
+                <div class="rs-body">
+                    <h3 class="rs-title">Get Involved</h3>
+                    <p class="rs-text">Find your place and serve with us in our ministries.</p>
+                    <span class="rs-link">Our ministries <i class="bi bi-chevron-right"></i></span>
+                </div>
+            </a>
+
+            <a class="rs-card" href="/Home/Contact">
+                <div class="rs-art" style="background:linear-gradient(135deg,#0d6fb8 0%,#06203a 100%);">
+                    <i class="bi bi-geo-alt-fill rs-big"></i>
+                    <span class="rs-ring" style="width:130px;height:130px;"></span><span class="rs-ring" style="width:190px;height:190px;"></span><span class="rs-ring" style="width:250px;height:250px;"></span>
+                    <span class="rs-badge"><i class="bi bi-geo-alt-fill"></i></span>
+                </div>
+                <div class="rs-body">
+                    <h3 class="rs-title">Find a Parish</h3>
+                    <p class="rs-text">Join a TCLC family near you in Lagos, Ogun State or Chicago.</p>
+                    <span class="rs-link">Find a parish <i class="bi bi-chevron-right"></i></span>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
