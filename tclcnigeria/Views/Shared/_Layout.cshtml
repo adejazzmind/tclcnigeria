@@ -587,9 +587,11 @@
                 ["Sun 6 Dec", "The Power of Thanksgiving, Part 1: Multiplication", "John 6:11"],
                 ["Sun 13 Dec", "The Power of Thanksgiving, Part 2: Wholeness", "Luke 17:17-19"],
                 ["Sun 20 Dec", "Christmas Carol: The Sacrifice of Praise", "Hebrews 13:15"],
-                ["Fri 25 Dec", "Christmas Day: Immanuel", "Matthew 1:23"],
+                ["Fri 25 Dec", "Christmas Service in all parishes, 10 AM to 12 noon: Immanuel", "Matthew 1:23"],
                 ["Sun 27 Dec", "The Power of Thanksgiving, Part 3: Total Victory", "2 Chronicles 20:20-25"],
-                ["Tue 29 - Thu 31 Dec", "End of Year 72-Hour Prayer &amp; Fasting: Taking Possession", "Joshua 1:3-5"]
+                ["Mon 28 Dec, 11 PM", "Registration and opening service, 72-Hour Prayer &amp; Fasting Camping Retreat", "Joshua 1:3-5"],
+                ["Tue 29 - Thu 31 Dec", "72-Hour Prayer &amp; Fasting: Taking Possession. Daily 7 AM, 10 AM, 2 PM, 6 PM", "Joshua 1:3-5"],
+                ["Thu 31 Dec, 9 PM", "Crossover Service: Taking Possession", "Joshua 1:3-5"]
             ];
             var SUN = {
                 "2026-12-6": { part: "Part 1", name: "Multiplication", verse: "John 6:11" },
@@ -621,7 +623,7 @@
             };
 
             function pickProg(n) {
-                var d = n.getDay(), h = n.getHours();
+                var d = n.getDay(), h = n.getHours(); if (n.getFullYear() === 2026 && n.getMonth() === 11 && n.getDate() >= 28 && n.getDate() <= 30) return null;
                 var t = new Date(n); t.setDate(t.getDate() + 1); var t2 = new Date(n); t2.setDate(t2.getDate() + 2);
                 if (d === 2 && h >= 12) return "midweek-eve";
                 if (d === 3 && h < 10) return "midweek-day";
@@ -645,15 +647,15 @@
             function spCd(key, n) {
                 var d = spDay(key, n);
                 if (key === "xmas") return d === 24 ? "Tomorrow!" : "Today!";
-                if (d === 27) return "2 days to go";
-                if (d === 28) return "Tomorrow!";
+                if (d === 31) return "Crossover Service tonight, 9 PM"; if (d === 27) return "2 days to go";
+                if (d === 28) return "Tonight, 11 PM";
                 return "Happening now";
             }
             function spTag(key, n) {
                 var d = spDay(key, n);
                 if (key === "xmas") return d === 24 ? "Tomorrow, Friday" : "Today, Friday";
                 if (d === 27) return "This Tuesday";
-                if (d === 28) return "Starts Tomorrow";
+                if (d === 28) return "Opens Tonight, 11 PM";
                 return d === 31 ? "Final Day" : "Day " + (d - 28) + " of 3";
             }
 
@@ -796,17 +798,17 @@
                 if (key === "xmas") {
                     g("tclcRemTitle").innerHTML = "Christmas Day";
                     g("tclcRemSub").innerHTML = "Immanuel &middot; Matthew 1:23";
-                    linesHtml += '<div class="tclc-rem-line">&#128197; Friday, 25 December 2026</div>';
+                    linesHtml += '<div class="tclc-rem-line">&#128197; Friday, 25 December 2026</div>'; linesHtml += '<div class="tclc-rem-line">&#128340; 10:00 AM &ndash; 12 noon</div>'; linesHtml += '<div class="tclc-rem-line">&#128205; In all TCLC parishes</div>';
                     g("tclcRemNote").innerHTML = "God with us! Come and celebrate the birth of our Saviour with us.";
-                    calHref = calUrl("Christmas Day - TCLC Nigeria", new Date(2026, 11, 25), 0, "", "Immanuel - Matthew 1:23", "The City of the Lords\u2019 Church");
-                    shareText = "Join us at TCLC for Christmas Day, Friday 25 December: Immanuel (Matthew 1:23). " + SITE;
+                    calHref = calUrl("Christmas Service - TCLC Nigeria", new Date(2026, 11, 25, 10, 0), 120, "", "Immanuel - Matthew 1:23. Christmas service in all TCLC parishes, 10 AM to 12 noon.", "Your TCLC parish");
+                    shareText = "Join us at TCLC for Christmas Service, Friday 25 December, 10 AM to 12 noon in all our parishes: Immanuel (Matthew 1:23). " + SITE;
                 } else {
                     g("tclcRemTitle").innerHTML = "72-Hour Prayer &amp; Fasting";
                     g("tclcRemSub").innerHTML = "Taking Possession &middot; Joshua 1:3-5";
-                    linesHtml += '<div class="tclc-rem-line">&#128197; Tuesday 29 &ndash; Thursday 31 December</div>';
-                    g("tclcRemNote").innerHTML = "End the year on your knees. Come, pray and take possession!";
-                    calHref = calUrl("72-Hour Prayer and Fasting - TCLC Nigeria", new Date(2026, 11, 29), 0, "", "End of year prayer and fasting. Taking Possession - Joshua 1:3-5", "The City of the Lords\u2019 Church", new Date(2027, 0, 1));
-                    shareText = "Join us for the End of Year 72-Hour Prayer and Fasting at TCLC, Tuesday 29 - Thursday 31 December. Theme: Taking Possession (Joshua 1:3-5). " + SITE;
+                    linesHtml += '<div class="tclc-rem-line">&#128197; Tue 29 &ndash; Thu 31 December<br />(opens Mon 28 Dec, 11 PM)</div>'; linesHtml += '<div class="tclc-rem-line">&#128205; 25 Kudirat Soule St, off Coker St, Ifako-Ijaiye, Lagos</div>'; linesHtml += '<div class="tclc-rem-line">&#128340; Daily: 7 AM &middot; 10 AM &middot; 2 PM &middot; 6 PM</div>'; linesHtml += '<div class="tclc-rem-line">&#127878; Crossover Service &middot; Thu 31 Dec &middot; 9 PM</div>';
+                    g("tclcRemNote").innerHTML = "End the year on your knees. All TCLC parishes take part. Come, pray and take possession!";
+                    calHref = calUrl("72-Hour Prayer and Fasting - TCLC Nigeria", new Date(2026, 11, 29), 0, "", "End of year prayer and fasting. Taking Possession - Joshua 1:3-5. Crossover Service Thu 31 Dec, 9 PM.", "25 Kudirat Soule Street, off Coker Street, Ifako-Ijaiye, Lagos", new Date(2027, 0, 1));
+                    shareText = "Join us for the End of Year 72-Hour Prayer and Fasting Camping Retreat at TCLC, Tuesday 29 - Thursday 31 December. Theme: Taking Possession (Joshua 1:3-5). Venue: 25 Kudirat Soule Street, off Coker Street, Ifako-Ijaiye, Lagos. Crossover Service Thursday 9 PM. " + SITE;
                 }
             } else {
                 var p = P[key];

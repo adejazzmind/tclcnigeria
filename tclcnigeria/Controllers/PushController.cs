@@ -303,11 +303,11 @@ namespace tclcnigeria.Controllers
             var carolDay = new DateTime(2026, 12, 20);
             var dow = d.DayOfWeek;
 
-            if (dow == DayOfWeek.Monday)
+            if (dow == DayOfWeek.Monday && d != new DateTime(2026, 12, 28))
                 list.Add(new Slot("mon-2d", T(9), "In 2 days: Faith Clinic & Bible Study", "Wednesday" + Dot + "Faith Clinic 10:00 AM" + Dot + "Bible Study 6:00 PM. Plan ahead and invite someone!"));
-            if (dow == DayOfWeek.Tuesday)
+            if (dow == DayOfWeek.Tuesday && d != new DateTime(2026, 12, 29))
                 list.Add(new Slot("tue-eve", T(12), "Tomorrow: Faith Clinic & Bible Study", "Faith Clinic 10:00 AM" + Dot + "Bible Study 6:00 PM. We look forward to seeing you!"));
-            if (dow == DayOfWeek.Wednesday)
+            if (dow == DayOfWeek.Wednesday && d != new DateTime(2026, 12, 30))
                 list.Add(new Slot("wed-day", T(8, 30), "Today: Faith Clinic & Bible Study", "Faith Clinic 10:00 AM" + Dot + "Bible Study 6:00 PM. God has something for you."));
             if (dow == DayOfWeek.Friday && d.AddDays(2) != carolDay)
                 list.Add(new Slot("fri-2d", T(9), "In 2 days: Sunday Services", SundayBody(d.AddDays(2))));
@@ -329,21 +329,21 @@ namespace tclcnigeria.Controllers
             }
 
             if (d == new DateTime(2026, 12, 24))
-                list.Add(new Slot("xmas-eve", T(12), "Tomorrow: Christmas Day", "Immanuel (Matthew 1:23). Come and celebrate the birth of our Saviour with us!"));
+                list.Add(new Slot("xmas-eve", T(12), "Tomorrow: Christmas Day", "Immanuel (Matthew 1:23). Christmas service 10:00 AM to 12 noon in all TCLC parishes. Come and celebrate with us!"));
             if (d == new DateTime(2026, 12, 25))
-                list.Add(new Slot("xmas-day", T(8), "Today: Christmas Day", "Immanuel (Matthew 1:23). Merry Christmas from TCLC Nigeria!"));
+                list.Add(new Slot("xmas-day", T(8), "Today: Christmas Day", "Immanuel (Matthew 1:23). Christmas service today, 10:00 AM to 12 noon, in all TCLC parishes. Merry Christmas!"));
 
             const string fastBody = "Taking Possession (Joshua 1:3-5). Join us in prayer!";
             if (d == new DateTime(2026, 12, 27))
-                list.Add(new Slot("fast-2d", T(12), "In 2 days: 72-Hour Prayer & Fasting", "Tuesday 29 to Thursday 31 December. " + fastBody));
+                list.Add(new Slot("fast-2d", T(12), "In 2 days: 72-Hour Prayer & Fasting", "Camping Retreat, Tuesday 29 to Thursday 31 December, at 25 Kudirat Soule St, Ifako-Ijaiye. " + fastBody));
             if (d == new DateTime(2026, 12, 28))
-                list.Add(new Slot("fast-eve", T(12), "Tomorrow: 72-Hour Prayer & Fasting begins", fastBody));
+                list.Add(new Slot("fast-eve", T(12), "Tonight: Prayer & Fasting opens", "Registration and opening service 11:00 PM to midnight at 25 Kudirat Soule St, off Coker St, Ifako-Ijaiye. " + fastBody));
             if (d == new DateTime(2026, 12, 29))
-                list.Add(new Slot("fast-d1", T(7), "Day 1 of 3: Prayer & Fasting", fastBody));
+                list.Add(new Slot("fast-d1", T(6), "Day 1 of 3: Prayer & Fasting", "Miracle Service 7:00 AM" + Dot + "Teaching 10:00 AM" + Dot + "Discussion 2:00 PM" + Dot + "Evening 6:00 PM. " + fastBody));
             if (d == new DateTime(2026, 12, 30))
-                list.Add(new Slot("fast-d2", T(7), "Day 2 of 3: Prayer & Fasting", fastBody));
+                list.Add(new Slot("fast-d2", T(6), "Day 2 of 3: Prayer & Fasting", "Miracle Service 7:00 AM" + Dot + "Teaching 10:00 AM" + Dot + "Discussion 2:00 PM" + Dot + "Evening 6:00 PM. " + fastBody));
             if (d == new DateTime(2026, 12, 31))
-                list.Add(new Slot("fast-d3", T(7), "Final day: Prayer & Fasting", fastBody));
+                list.Add(new Slot("fast-d3", T(6), "Final day: Prayer & Fasting", "Miracle Service 7:00 AM" + Dot + "Teaching 10:00 AM" + Dot + "Discussion 2:00 PM" + Dot + "Blessing of materials 5:00 PM. CROSSOVER SERVICE tonight, 9:00 PM to midnight!"));
 
             return list;
         }
