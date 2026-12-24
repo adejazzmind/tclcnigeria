@@ -634,27 +634,28 @@
                 if (d === 5 && h >= 8 && h < 23 && n.getDate() <= 7) return "lords-day"; if (d === 1 && h >= 8) return "midweek-2d"; if (d === 5 && h >= 8) return dkey(t2) === "2026-12-20" ? null : "sunday-2d";
                 return null;
             }
+            function pickFast(n) { if (n >= new Date(2026, 11, 24, 0, 0, 0) && n <= new Date(2026, 11, 31, 23, 59, 59)) return "fast"; return null; }
             function pickSpecial(n) {
-                if (n >= new Date(2026, 11, 24, 12, 0, 0) && n <= new Date(2026, 11, 25, 17, 59, 59)) return "xmas";
-                if (n >= new Date(2026, 11, 27, 12, 0, 0) && n <= new Date(2026, 11, 31, 23, 59, 59)) return "fast";
+                if (n >= new Date(2026, 11, 24, 0, 0, 0) && n <= new Date(2026, 11, 25, 17, 59, 59)) return "xmas";
+                /* fast popup is chosen by pickFast */
                 return null;
             }
             function spDay(key, n) {
                 var inDec = n.getMonth() === 11;
                 if (key === "xmas") return (inDec && n.getDate() >= 24 && n.getDate() <= 25) ? n.getDate() : 24;
-                return (inDec && n.getDate() >= 27 && n.getDate() <= 31) ? n.getDate() : 28;
+                return (inDec && n.getDate() >= 24 && n.getDate() <= 31) ? n.getDate() : 28;
             }
             function spCd(key, n) {
                 var d = spDay(key, n);
                 if (key === "xmas") return d === 24 ? "Tomorrow!" : "Today!";
-                if (d === 31) return "Crossover Service tonight, 9 PM"; if (d === 27) return "2 days to go";
+                if (d === 31) return "Crossover Service tonight, 9 PM"; if (d < 27) return "Starts Tue 29 Dec"; if (d === 27) return "2 days to go";
                 if (d === 28) return "Tonight, 11 PM";
                 return "Happening now";
             }
             function spTag(key, n) {
                 var d = spDay(key, n);
                 if (key === "xmas") return d === 24 ? "Tomorrow, Friday" : "Today, Friday";
-                if (d === 27) return "This Tuesday";
+                if (d < 27) return "Coming Up"; if (d === 27) return "This Tuesday";
                 if (d === 28) return "Opens Tonight, 11 PM";
                 return d === 31 ? "Final Day" : "Day " + (d - 28) + " of 3";
             }
@@ -751,9 +752,9 @@
             var key = null, isPreview = false;
             if (forced && (forced === "carol" || forced === "xmas" || forced === "fast" || has(P, forced))) { key = forced; isPreview = true; }
             else {
-                if (getCount() >= 2) return;
-                var cand = [], sp0 = pickSpecial(now), pk = pickProg(now);
-                if (sp0) cand.push(sp0);
+                if (getCount() >= (now.getMonth() === 11 && now.getDate() >= 24 ? 3 : 2)) return;
+                var cand = [], sp0 = pickSpecial(now), pk = pickProg(now), sp1 = pickFast(now);
+                if (sp0) cand.push(sp0); if (sp1) cand.push(sp1);
                 if (pk) cand.push(pk);
                 if (carolOn) cand.push("carol");
                 for (var c = 0; c < cand.length; c++) { if (!isSeen(cand[c])) { key = cand[c]; break; } }
@@ -840,7 +841,7 @@
                 g("tclcRemCarolLine").innerHTML = '<a href="/Events" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;"><img src="/images/carol-2026.jpg" alt="" style="width:54px;height:81px;object-fit:cover;border-radius:8px;border:1px solid rgba(244,213,106,.6);flex:none;" /><span style="text-align:left;">&#10052; Don&rsquo;t miss <strong>A Christmas Carol</strong><br />Sunday, 20 December' + carolTime + '<br /><u style="color:#f4d56a;">View flyer</u></span></a>';
                 g("tclcRemCarolLine").style.display = "block";
             }
-            g("tclcRemLines").innerHTML = linesHtml;
+            g("tclcRemLines").innerHTML = linesHtml; if (isSpecial) { var sdBtn = card.querySelector("a.tclc-rem-btn"); if (sdBtn) sdBtn.textContent = "See full programme"; }
             g("tclcRemCal").href = calHref;
             g("tclcRemShare").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
 
