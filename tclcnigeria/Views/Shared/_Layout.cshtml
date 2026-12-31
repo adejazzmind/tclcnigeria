@@ -385,34 +385,72 @@
         <!-- TCLC INSTALL POPUP -->
     <style>
         #pwa-banner { display: none !important; }
-        .tclc-ins-ov { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgba(5,8,30,.78); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100002; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+        .tclc-ins-ov { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgba(3,6,22,.72); display: flex; align-items: flex-end; justify-content: center; z-index: 100002; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
         .tclc-ins-ov.show { opacity: 1; visibility: visible; }
-        .tclc-ins-card { position: relative; width: 100%; max-width: 380px; max-height: 92vh; overflow-y: auto; border-radius: 26px; text-align: center; color: #fff; padding: 26px 22px 16px; background: radial-gradient(120% 70% at 50% 0%, #1d2d96 0%, #0a1245 50%, #050a24 100%); border: 1px solid rgba(244,213,106,.5); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(212,175,55,.2); transform: translateY(70px) scale(.88); transition: transform .65s cubic-bezier(.34,1.56,.64,1); }
-        .tclc-ins-ov.show .tclc-ins-card { transform: none; }
-        .tclc-ins-x { position: absolute; top: 12px; right: 14px; background: rgba(255,255,255,.14); color: #fff; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; line-height: 1; cursor: pointer; }
-        .tclc-ins-icon { width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 20px; background: #fff; border: 3px solid #f4d56a; box-shadow: 0 0 28px rgba(244,213,106,.55); overflow: hidden; }
-        .tclc-ins-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
-        .tclc-ins-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.55rem; font-weight: 700; line-height: 1.15; margin: 4px 0 6px; }
-        .tclc-ins-sub { color: rgba(255,255,255,.82); font-size: .92rem; margin: 0 0 14px; }
-        .tclc-ins-feat { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 16px; }
-        .tclc-ins-feat span { font-size: .72rem; font-weight: 600; color: #f4d56a; border: 1px solid rgba(244,213,106,.45); border-radius: 999px; padding: 4px 10px; background: rgba(0,0,0,.2); }
-        .tclc-ins-btn { display: block; width: 100%; padding: 14px 16px; border-radius: 999px; font-weight: 800; font-size: 1rem; background: linear-gradient(135deg, #f7e08a, #c9a227); color: #070D2E; border: none; cursor: pointer; box-shadow: 0 8px 22px rgba(201,162,39,.4); }
+        .tclc-ins-sheet { position: relative; width: 100%; max-width: 460px; max-height: 94vh; overflow-y: auto; background: #0b1030; color: #fff; border-radius: 24px 24px 0 0; border: 1px solid rgba(255,255,255,.1); border-bottom: none; padding: 10px 20px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -20px 60px rgba(0,0,0,.55); transform: translateY(100%); transition: transform .55s cubic-bezier(.22,1,.36,1); }
+        .tclc-ins-ov.show .tclc-ins-sheet { transform: none; }
+        @@media (min-width: 600px) {
+            .tclc-ins-ov { align-items: center; padding: 20px; }
+            .tclc-ins-sheet { border-radius: 24px; border-bottom: 1px solid rgba(255,255,255,.1); transform: translateY(40px) scale(.97); }
+        }
+        .tclc-ins-grab { width: 40px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.25); margin: 0 auto 14px; }
+        .tclc-ins-x { position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,.1); color: #fff; border: none; border-radius: 50%; width: 30px; height: 30px; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+        .tclc-ins-head { display: flex; align-items: center; gap: 14px; padding-right: 30px; }
+        .tclc-ins-icon { flex: 0 0 auto; width: 72px; height: 72px; border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+        .tclc-ins-icon img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 4px; }
+        .tclc-ins-name { font-size: 1.35rem; font-weight: 700; line-height: 1.15; }
+        .tclc-ins-dev { color: #f4d56a; font-size: .85rem; font-weight: 600; margin-top: 2px; }
+        .tclc-ins-tag { color: rgba(255,255,255,.6); font-size: .75rem; margin-top: 2px; }
+        .tclc-ins-stats { display: flex; margin: 18px 0 16px; border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); padding: 12px 0; }
+        .tclc-ins-stats div { flex: 1; text-align: center; border-left: 1px solid rgba(255,255,255,.1); }
+        .tclc-ins-stats div:first-child { border-left: none; }
+        .tclc-ins-stats b { display: block; font-size: .95rem; }
+        .tclc-ins-stats span { display: block; font-size: .7rem; color: rgba(255,255,255,.6); margin-top: 2px; }
+        .tclc-ins-shots { display: flex; gap: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -20px 14px; padding: 0 20px 4px; scrollbar-width: none; }
+        .tclc-ins-shots::-webkit-scrollbar { display: none; }
+        .tclc-ins-shot { flex: 0 0 108px; height: 196px; border-radius: 16px; border: 1px solid rgba(255,255,255,.14); padding: 14px 10px; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; }
+        .tclc-ins-shot .ic { width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,.16); border: 1.5px solid rgba(244,213,106,.7); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #f7e08a; margin-top: 8px; }
+        .tclc-ins-shot .sk { height: 6px; border-radius: 4px; background: rgba(255,255,255,.25); width: 78%; margin-top: 9px; }
+        .tclc-ins-shot .sk.s { width: 55%; }
+        .tclc-ins-shot .lb { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: .78rem; font-weight: 700; }
+        .tclc-ins-desc { color: rgba(255,255,255,.78); font-size: .88rem; line-height: 1.5; margin: 0 0 16px; }
+        .tclc-ins-btn { display: block; width: 100%; height: 50px; border-radius: 12px; font-weight: 800; font-size: 1rem; background: linear-gradient(135deg, #f7e08a, #c9a227); color: #070D2E; border: none; cursor: pointer; }
+        .tclc-ins-sec { text-align: center; font-size: .72rem; color: rgba(255,255,255,.5); margin: 10px 0 0; }
         .tclc-ins-steps { text-align: left; margin: 0 0 6px; padding: 0; list-style: none; counter-reset: s; }
-        .tclc-ins-steps li { counter-increment: s; position: relative; padding: 10px 12px 10px 46px; margin: 8px 0; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; font-size: .88rem; line-height: 1.35; }
+        .tclc-ins-steps li { counter-increment: s; position: relative; padding: 10px 12px 10px 46px; margin: 8px 0; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; font-size: .88rem; line-height: 1.35; }
         .tclc-ins-steps li:before { content: counter(s); position: absolute; left: 12px; top: 50%; margin-top: -13px; width: 26px; height: 26px; border-radius: 50%; background: #f4d56a; color: #070D2E; font-weight: 800; font-size: .85rem; text-align: center; line-height: 26px; }
         .tclc-ins-steps svg { vertical-align: -4px; }
         .tclc-ins-note { font-size: .76rem; color: rgba(255,255,255,.7); margin: 6px 0 4px; }
-        .tclc-ins-later { display: block; width: 100%; margin-top: 8px; background: none; border: none; color: rgba(255,255,255,.7); font-size: .9rem; padding: 8px; cursor: pointer; }
+        .tclc-ins-later { display: block; width: 100%; margin-top: 6px; background: none; border: none; color: rgba(255,255,255,.65); font-size: .9rem; padding: 10px; cursor: pointer; }
     </style>
     <div id="tclcInstallPopup" class="tclc-ins-ov" role="dialog" aria-label="Install the TCLC Nigeria app">
-        <div class="tclc-ins-card">
+        <div class="tclc-ins-sheet">
+            <div class="tclc-ins-grab"></div>
             <button type="button" id="tclcInsX" class="tclc-ins-x" aria-label="Close">&times;</button>
-            <div class="tclc-ins-icon"><img src="/icons/icon-192x192.png" alt="TCLC Nigeria app" /></div>
-            <div class="tclc-ins-title">Get the TCLC Nigeria App</div>
-            <p class="tclc-ins-sub">Keep the church in your pocket. Free, fast, and one tap from your home screen.</p>
-            <div class="tclc-ins-feat"><span>&#127909; Live service</span><span>&#127911; Sermons</span><span>&#128197; Events</span><span>&#128591; Prayer</span><span>&#128176; Give</span></div>
-            <button type="button" id="tclcInsBtn" class="tclc-ins-btn">&#128242; Install TCLC App</button>
+            <div class="tclc-ins-head">
+                <div class="tclc-ins-icon"><img src="/icons/icon-192x192.png" alt="TCLC Nigeria app" /></div>
+                <div>
+                    <div class="tclc-ins-name">TCLC Nigeria</div>
+                    <div class="tclc-ins-dev">The City of the Lord Church</div>
+                    <div class="tclc-ins-tag">Official church app</div>
+                </div>
+            </div>
+            <div class="tclc-ins-stats">
+                <div><b>Free</b><span>Price</span></div>
+                <div><b>Church</b><span>Category</span></div>
+                <div><b>Live</b><span>Streaming</span></div>
+            </div>
+            <div class="tclc-ins-shots">
+                <div class="tclc-ins-shot" style="background:linear-gradient(160deg,#2a3fc2,#070D2E);"><div class="ic"><i class="bi bi-broadcast"></i></div><div class="sk"></div><div class="sk s"></div><div class="lb">Live Service</div></div>
+                <div class="tclc-ins-shot" style="background:linear-gradient(160deg,#a3122f,#2a0409);"><div class="ic"><i class="bi bi-headphones"></i></div><div class="sk"></div><div class="sk s"></div><div class="lb">Sermons</div></div>
+                <div class="tclc-ins-shot" style="background:linear-gradient(160deg,#b8901e,#4a3606);"><div class="ic"><i class="bi bi-calendar-event"></i></div><div class="sk"></div><div class="sk s"></div><div class="lb">Events</div></div>
+                <div class="tclc-ins-shot" style="background:linear-gradient(160deg,#6a2fa0,#1c0f3f);"><div class="ic"><i class="bi bi-heart-fill"></i></div><div class="sk"></div><div class="sk s"></div><div class="lb">Prayer</div></div>
+                <div class="tclc-ins-shot" style="background:linear-gradient(160deg,#12926a,#05241c);"><div class="ic"><i class="bi bi-gift"></i></div><div class="sk"></div><div class="sk s"></div><div class="lb">Give Online</div></div>
+            </div>
+            <p class="tclc-ins-desc">Watch live services, listen to sermons, see upcoming events, send prayer requests and give online, all from your home screen.</p>
+            <button type="button" id="tclcInsBtn" class="tclc-ins-btn">Install</button>
             <div id="tclcInsSteps" style="display:none;"></div>
+            <p class="tclc-ins-sec">Installs directly from tclcnigeria.com</p>
             <button type="button" id="tclcInsLater" class="tclc-ins-later">Not now</button>
         </div>
     </div>
@@ -486,7 +524,7 @@
             function present() {
                 ov.classList.add("show");
                 if (!dp && isIOS) showSteps("ios");
-                else if (!dp && !(window.deferredPrompt)) { if (isAndroid) { g("tclcInsBtn").textContent = "Show me how to install"; } }
+                else if (!dp && isAndroid) { g("tclcInsBtn").textContent = "How to install"; }
             }
             var t0 = Date.now(), tries = 0;
             function tick() {
