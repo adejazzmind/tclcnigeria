@@ -157,7 +157,7 @@
                     <div class="container hero-slide-content">
                         <div class="hero-badge">&#10022; Welcome Home</div>
                         <h1 class="hero-title">You Belong <span>Here</span></h1>
-                        <p class="hero-subtitle">Whoever you are, wherever you've been — there's a seat for you at TCLC Nigeria.</p>
+                        <p class="hero-subtitle">Whoever you are, wherever you've been &mdash; there's a seat for you at TCLC Nigeria.</p>
                         <div class="d-flex flex-wrap gap-3">
                             <a asp-controller="Home" asp-action="Contact" class="btn-hero-primary"><i class="bi bi-door-open me-2"></i>Plan Your Visit</a>
                             <a asp-controller="Home" asp-action="Index" class="btn-hero-outline">Explore TCLC <i class="bi bi-arrow-right ms-1"></i></a>
@@ -231,9 +231,9 @@
                      onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='var(--shadow-lg)'"
                      onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='var(--shadow-sm)'">
                     <div style="width:52px;height:52px;border-radius:14px;
-                        background:linear-gradient(135deg,var(--lilac-soft),var(--light-blue));
+                        background:linear-gradient(135deg,#2a3fc2,#0a1245);
                         display:flex;align-items:center;justify-content:center;
-                        font-size:1.4rem;color:var(--brand-blue);margin-bottom:1rem;">
+                        font-size:1.4rem;color:#f7e08a;margin-bottom:1rem;">
                         <i class="bi bi-people-fill"></i>
                     </div>
                     <h5 style="font-family:var(--font-display);">Men's Ministry</h5>
@@ -243,7 +243,7 @@
                 </div>
             </div>
             <div class="col-md-4">
-                <div style="background:linear-gradient(135deg,var(--navy),var(--brand-blue));
+                <div style="background:linear-gradient(135deg,#b3122e,#3a0610);
                     border-radius:var(--r);padding:2rem;box-shadow:var(--shadow-md);">
                     <div style="width:52px;height:52px;border-radius:14px;
                         background:rgba(245,200,66,.2);display:flex;align-items:center;
@@ -262,9 +262,9 @@
                      onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='var(--shadow-lg)'"
                      onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='var(--shadow-sm)'">
                     <div style="width:52px;height:52px;border-radius:14px;
-                        background:linear-gradient(135deg,var(--yellow-soft),var(--lilac-soft));
+                        background:linear-gradient(135deg,#6a2fa0,#1c0f3f);
                         display:flex;align-items:center;justify-content:center;
-                        font-size:1.4rem;color:var(--navy);margin-bottom:1rem;">
+                        font-size:1.4rem;color:#f7e08a;margin-bottom:1rem;">
                         <i class="bi bi-person-arms-up"></i>
                     </div>
                     <h5 style="font-family:var(--font-display);">The Peculiar Generation</h5>
@@ -283,6 +283,8 @@
         </div>
     </div>
 </section>
+
+<partial name="_ResourcesShowcase" />
 
 <!-- CTA -->
 <section style="padding:0 0 5rem;">

@@ -982,3 +982,62 @@ h1, h2, h3, h4, h5 {
     transform: rotate(-3deg);
 }
 @keyframes shimmerText { to { background-position: -300% center; } }
+
+
+/* ============================================================
+   TCLC COLOUR THEME 2026 - royal blue, crimson, gold, purple, emerald
+   ============================================================ */
+:root {
+    --royal: #2a3fc2;
+    --crimson: #b3122e;
+    --crimson-deep: #3a0610;
+    --purple: #6a2fa0;
+    --purple-deep: #1c0f3f;
+    --emerald: #12926a;
+    --emerald-deep: #05241c;
+    --rainbow: linear-gradient(90deg, #2a3fc2, #6a2fa0, #b3122e, #f5c842, #12926a);
+}
+
+.eyebrow { color: var(--crimson); }
+.divider { background: var(--rainbow); }
+.gradient-text { background: linear-gradient(135deg, #2a3fc2, #6a2fa0, #b3122e); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.navbar-brand { background: linear-gradient(135deg, #070D2E, #4b2a8f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.nav-link:hover { color: var(--purple) !important; background: var(--lilac-soft); }
+
+.page-hero { background: linear-gradient(135deg, #070D2E 0%, #1c0f3f 45%, #5a1050 75%, #8a1236 100%); }
+.hero-slide-overlay { background: linear-gradient(155deg, rgba(7,13,46,.42) 0%, rgba(106,47,160,.26) 55%, rgba(179,18,46,.18) 100%); }
+
+.stat-card::before { background: var(--rainbow); height: 5px; }
+.stat-icon { color: #f7e08a; box-shadow: 0 8px 20px rgba(7,13,46,.25); }
+.hero-stats .col-md-4:nth-child(1) .stat-icon { background: linear-gradient(135deg, #2a3fc2, #0a1245); }
+.hero-stats .col-md-4:nth-child(2) .stat-icon { background: linear-gradient(135deg, #b3122e, #3a0610); }
+.hero-stats .col-md-4:nth-child(3) .stat-icon { background: linear-gradient(135deg, #6a2fa0, #1c0f3f); }
+.hero-stats .col-md-4:nth-child(1) .stat-card::before { background: linear-gradient(90deg, #2a3fc2, #7f95ff); }
+.hero-stats .col-md-4:nth-child(2) .stat-card::before { background: linear-gradient(90deg, #b3122e, #ff7a8c); }
+.hero-stats .col-md-4:nth-child(3) .stat-card::before { background: linear-gradient(90deg, #6a2fa0, #bb92ff); }
+
+.ministry-icon { color: #f7e08a; box-shadow: 0 6px 16px rgba(7,13,46,.22); }
+.row > div:nth-child(5n+1) .ministry-icon { background: linear-gradient(135deg, #2a3fc2, #0a1245); }
+.row > div:nth-child(5n+2) .ministry-icon { background: linear-gradient(135deg, #b3122e, #3a0610); }
+.row > div:nth-child(5n+3) .ministry-icon { background: linear-gradient(135deg, #c9a227, #5e4608); }
+.row > div:nth-child(5n+4) .ministry-icon { background: linear-gradient(135deg, #6a2fa0, #1c0f3f); }
+.row > div:nth-child(5n+5) .ministry-icon { background: linear-gradient(135deg, #12926a, #05241c); }
+.ministry-card { border-top: 4px solid #2a3fc2; }
+.row > div:nth-child(5n+2) .ministry-card { border-top-color: #b3122e; }
+.row > div:nth-child(5n+3) .ministry-card { border-top-color: #c9a227; }
+.row > div:nth-child(5n+4) .ministry-card { border-top-color: #6a2fa0; }
+.row > div:nth-child(5n+5) .ministry-card { border-top-color: #12926a; }
+.ministry-card.featured { background: linear-gradient(135deg, #070D2E, #4b1a7a 60%, #8a1236); }
+
+.sermon-tag { background: rgba(179,18,46,.1); color: var(--crimson); }
+.value-card:hover { background: linear-gradient(135deg, #efe5ff, #ffe9ee); border-color: #c9a0e8; }
+.pastor-card::after { background: var(--rainbow); }
+.info-box { background: linear-gradient(145deg, #070D2E, #1c0f3f 60%, #4a0f3a); }
+.admin-header { background: linear-gradient(135deg, #070D2E, #4b1a7a 60%, #8a1236); }
+.table thead { background: linear-gradient(90deg, #070D2E, #1c0f3f); }
+.table tbody tr:hover { background: #f3eaff; }
+.form-control:focus, .form-select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(106,47,160,.14); }
+.btn-submit { background: linear-gradient(135deg, #6a2fa0, #b3122e); box-shadow: 0 6px 20px rgba(106,47,160,.35); }
+.btn-submit:hover { box-shadow: 0 12px 30px rgba(179,18,46,.4); }
+
+.footer { background: linear-gradient(180deg, #070D2E 0%, #140b33 55%, #1c0f3f 100%) !important; border-top: 4px solid #6a2fa0 !important; border-image: linear-gradient(90deg, #2a3fc2, #6a2fa0, #b3122e, #f5c842, #12926a) 1 !important; }
